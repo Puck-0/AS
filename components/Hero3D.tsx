@@ -12,15 +12,15 @@ const nm=g.attributes.normal as THREE.BufferAttribute;for(let j=0;j<N;j++){const
 function Sculpture({mobile}:{mobile:boolean}){const g=useRef<THREE.Group>(null!),r=useRef<THREE.Mesh>(null!);const geo=useMemo(()=>ribbon(mobile?160:360,mobile?28:44),[mobile]);
 const rm=typeof window!=="undefined"&&matchMedia("(prefers-reduced-motion:reduce)").matches;
 useFrame(({pointer,clock})=>{if(rm)return;const t=clock.elapsedTime;g.current.rotation.y=-.35+Math.sin(t*.4)*.25+pointer.x*.5;g.current.rotation.x=.2-pointer.y*.25;r.current.rotation.z=t*.2});
-return <group ref={g}><mesh ref={r} geometry={geo}><meshPhysicalMaterial color="#ffffff" metalness={1} roughness={.1} clearcoat={1} clearcoatRoughness={.06} envMapIntensity={1.5}/></mesh>
+return <group ref={g}><mesh ref={r} geometry={geo}><meshPhysicalMaterial color="#ffffff" metalness={1} roughness={.1} clearcoat={1} clearcoatRoughness={.03} envMapIntensity={1.5}/></mesh>
 <mesh position={[0,.2,-1.6]}><boxGeometry args={[1.5,5.6,.35]}/><meshStandardMaterial color="#0b0d11" metalness={.7} roughness={.45}/></mesh>
 <mesh position={[0,.2,-2.2]}><torusGeometry args={[3.9,.012,8,200]}/><meshBasicMaterial color="#B9C3CF"/></mesh></group>}
 function Fallback(){return <div className="flex h-full items-center justify-center"><svg width="320" height="320" viewBox="0 0 100 100" fill="none" stroke="#B9C3CF" strokeWidth=".4"><ellipse cx="50" cy="50" rx="38" ry="22" transform="rotate(-20 50 50)"/><ellipse cx="50" cy="50" rx="38" ry="14" transform="rotate(25 50 50)"/><rect x="43" y="14" width="14" height="72"/></svg></div>}
-const L:[number[],number[],number,string][]=[[[0,8,1],[16,1.4,1],14,"#fff"],[[-8,0,3],[1.2,14,1],12,"#fff"],[[7,1,5],[1,10,1],9,"#dfe9ff"],[[3,-5,6],[7,7,1],3.5,"#6f8cff"],[[-4,2,-8],[8,3,1],3,"#ffe2c8"]];
+const L:[number[],number[],number,string][]=[[[0,8,1],[16,1.4,1],14,"#fff"],[[-8,0,3],[1.2,14,1],12,"#fff"],[[7,1,5],[1,10,1],9,"#dfe9ff"],[[3,-5,6],[7,7,1],3.5,"#6f8cff"],[[-4,2,-8],[8,3,1],3,"#ffe2c8"],[[0,-6,2],[14,1,1],4,"#aab6c4"],[[0,3,9],[10,.6,1],5,"#fff"]];
 export default function Hero3D(){const[mobile]=useState(()=>innerWidth<860),hi=mobile?1.25:1.75,[dpr,setDpr]=useState(hi);
 const ok=useMemo(()=>{try{const c=document.createElement("canvas");return !!(c.getContext("webgl2")||c.getContext("webgl"))}catch{return false}},[]);
 if(!ok)return <Fallback/>;
-const fx=<><Bloom intensity={.35} luminanceThreshold={.9} mipmapBlur/><Vignette offset={.3} darkness={.75}/><Noise opacity={.04}/><ToneMapping mode={ToneMappingMode.AGX}/></>;
+const fx=<><Bloom intensity={.3} luminanceThreshold={.92} mipmapBlur/><Vignette offset={.3} darkness={.75}/><Noise opacity={.03}/><ToneMapping mode={ToneMappingMode.AGX}/></>;
 return <Canvas flat dpr={dpr} camera={{position:[0,0,17],fov:28}} gl={{antialias:false,powerPreference:"high-performance"}}>
 <color attach="background" args={["#090A0C"]}/><PerformanceMonitor onDecline={()=>setDpr(1)} onIncline={()=>setDpr(hi)}/>
 <Environment resolution={256}>{L.map(([p,s,i,c],k)=><Lightformer key={k} form="rect" position={p as [number,number,number]} scale={s as [number,number,number]} intensity={i} color={c} target={[0,0,0]}/>)}</Environment>

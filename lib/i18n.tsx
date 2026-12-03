@@ -1,5 +1,5 @@
 "use client";
-import {createContext,useContext,useEffect,useState,ReactNode} from "react";
+import {X} from "./extra";import {MotionConfig} from "motion/react";import {createContext,useContext,useEffect,useState,ReactNode} from "react";
 export type L="en"|"fr"|"ar";
 export const D:Record<L,Record<string,string>>={
 en:{home:"Home",projects:"Projects",services:"Services",about:"About",testimonials:"Testimonials",contact:"Contact",start:"Start a project",explore:"Explore projects",
@@ -26,12 +26,13 @@ s1:"تصميم وتطوير المواقع",s2:"تطبيقات الويب",s3:"�
 d1:"مواقع سريعة مبنية حول محتواك.",d2:"منتجات تفاعلية ببنية متينة.",d3:"تطبيقات للهواتف مصممة للمس.",d4:"واجهات تتطور عبر التجريب.",d5:"أدوات تناسب طريقة عملك.",d6:"ذكاء اصطناعي عملي في سير عملك.",d7:"تحديثات وإصلاحات ومتابعة بعد الإطلاق.",
 tn:"نص تجريبي لمعاينة التصميم. ليس رأيًا حقيقيًا.",abp:"أدير استوديو رقميًا مستقلًا. أهتم بالتفاصيل التي يشعر بها الناس دون أن يلحظوها. ستُضاف هنا السيرة الحقيقية.",
 name:"الاسم",email:"البريد الإلكتروني",msg:"وصف المشروع",send:"معاينة الإرسال",need:"هذا الحقل مطلوب.",prev:"معاينة فقط: هذا النموذج لا يرسل رسائل بعد."}};
+export const tr=(l:L,k:string)=>X[l][k]??D[l][k]??X.en[k]??D.en[k];
 const C=createContext<{l:L;set:(l:L)=>void}>({l:"en",set:()=>{}});
 export const useL=()=>useContext(C);
 export function Providers({children}:{children:ReactNode}){const[l,set]=useState<L>("en");
 useEffect(()=>{document.documentElement.lang=l;document.body.classList.toggle("ar",l==="ar")},[l]);
-return <C.Provider value={{l,set}}>{children}</C.Provider>}
+return <C.Provider value={{l,set}}><MotionConfig reducedMotion="user">{children}</MotionConfig></C.Provider>}
 // Text-level bidi only: the page itself is never switched to RTL.
 export function T({k,className}:{k:string;className?:string}){const{l}=useL();const ar=l==="ar";
-return <span className={className} dir={ar?"rtl":undefined} style={ar?{unicodeBidi:"isolate",textAlign:"left",display:"block"}:undefined}>{D[l][k]??D.en[k]}</span>}
-export const useTx=()=>{const{l}=useL();return (k:string)=>D[l][k]??D.en[k]};
+return <span className={className} dir={ar?"rtl":undefined} style={ar?{unicodeBidi:"isolate",textAlign:"left",display:"block"}:undefined}>{tr(l,k)}</span>}
+export const useTx=()=>{const{l}=useL();return (k:string)=>tr(l,k)};

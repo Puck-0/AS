@@ -1,3 +1,6 @@
 "use client";
-import {T} from "@/lib/i18n";
-export default function About(){return <div className="mx-auto max-w-[1280px] px-5 py-20 md:px-10"><h1 className="display text-[clamp(56px,12vw,190px)]">AbdElSalame<br/><i>Selimane</i></h1><p className="mt-14 max-w-xl text-xl text-warm/80"><T k="abp"/></p></div>}
+import {T} from "@/lib/i18n";import {Reveal} from "@/components/Reveal";
+export default function About(){return <div className="mx-auto max-w-[1280px] px-5 pb-32 pt-20 md:px-10"><p className="eyebrow mb-8"><T k="about"/></p>
+<h1 className="display text-[clamp(60px,13vw,210px)]">AbdElSalame<br/><i className="text-ti">Selimane</i></h1>
+<div className="mt-24 grid gap-14 lg:grid-cols-[5fr_7fr]"><svg width="120" height="120" viewBox="0 0 32 32" fill="none" stroke="#B9C3CF" strokeWidth=".6" aria-hidden><path d="M3 29 14 3l4 9M8 20h8"/><path d="M29 8c-3-4-12-3-12 3 0 7 12 3 12 10 0 6-9 7-13 2"/></svg><div><p className="lead"><T k="abp"/></p><p className="display mt-12 text-[clamp(26px,3vw,42px)] text-warm/90"><T k="ap"/></p></div></div>
+<div className="mt-24 grid gap-8 md:grid-cols-3">{[1,2,3].map(i=><Reveal key={i} d={i*.08}><div className="border-t border-ti/15 pt-6"><span className="idx">0{i}</span><h2 className="display mt-4 text-4xl"><T k={"p"+i}/></h2><p className="mt-3 text-muted"><T k={"pd"+i}/></p></div></Reveal>)}</div></div>}

@@ -1,4 +1,4 @@
 "use client";
-import {T} from "@/lib/i18n";import Link from "next/link";
-export default function Services(){return <div className="mx-auto max-w-[1280px] px-5 py-20 md:px-10"><h1 className="display text-[clamp(52px,9vw,140px)]"><T k="services"/></h1>
-<div className="mt-16">{[1,2,3,4,5,6,7].map(i=><div key={i} className="group grid gap-3 border-t border-steel py-8 transition duration-500 ease-lux hover:border-ti md:grid-cols-[3fr_5fr_2fr] md:items-baseline"><h2 className="display text-3xl"><T k={"s"+i}/></h2><p className="text-muted"><T k={"d"+i}/></p><Link href="/contact" className="text-sm text-ti"><T k="start"/> →</Link></div>)}</div></div>}
+import {T} from "@/lib/i18n";import Link from "next/link";import {Reveal} from "@/components/Reveal";
+export default function Services(){return <div className="mx-auto max-w-[1280px] px-5 pb-32 pt-20 md:px-10"><h1 className="display text-[clamp(56px,10vw,160px)]"><T k="services"/></h1><p className="lead mt-8 text-muted"><span className="text-ti"><T k="rec"/>:</span> <T k="rc"/></p>
+<div className="mt-20">{[1,2,3,4,5,6,7].map(i=><Reveal key={i}><div className="group grid gap-4 border-t border-ti/10 py-10 transition duration-500 hover:border-ti/40 md:grid-cols-[1fr_5fr_5fr_3fr] md:items-baseline"><span className="idx">0{i}</span><h2 className="display text-[clamp(28px,3.4vw,46px)] transition group-hover:text-ti"><T k={"s"+i}/></h2><p className="text-muted"><T k={"d"+i}/></p><Link href="/contact" className="text-sm text-ti"><T k="start"/> →</Link></div></Reveal>)}</div></div>}
