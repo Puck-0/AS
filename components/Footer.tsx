@@ -1,5 +1,8 @@
-import Link from "next/link";
-export default function Footer(){return <footer className="border-t border-steel py-14 text-sm text-muted"><div className="mx-auto max-w-[1280px] px-5 md:px-10">
-<div className="display text-3xl text-warm">AbdElSalame Selimane</div><p className="mt-3 max-w-sm">Independent digital studio.</p>
-<div className="mt-10 flex flex-wrap gap-6"><Link href="/projects">Projects</Link><Link href="/services">Services</Link><Link href="/contact">Contact</Link></div>
-<p className="mt-10 text-xs">© 2026 AbdElSalame Selimane</p></div></footer>}
+"use client";
+import Link from "next/link";import {T} from "@/lib/i18n";
+const nav=["projects","services","about","testimonials","contact"];
+export default function Footer(){return <footer className="hair mt-8 overflow-hidden py-16 text-sm text-muted"><div className="mx-auto max-w-[1280px] px-5 md:px-10">
+<div className="grid gap-12 md:grid-cols-[6fr_3fr_3fr]"><div><p className="display text-[clamp(32px,4.4vw,60px)] text-warm">AbdElSalame <i className="text-ti">Selimane</i></p><p className="mt-4 max-w-sm"><T k="fdesc"/></p></div>
+<div><p className="eyebrow mb-5"><T k="fn"/></p><ul className="space-y-2">{nav.map(k=><li key={k}><Link href={"/"+k} className="inline-block transition duration-300 hover:translate-x-1 hover:text-ti"><T k={k}/></Link></li>)}</ul></div>
+<div><p className="eyebrow mb-5"><T k="fc"/></p><ul className="space-y-2">{["Email","WhatsApp","LinkedIn","GitHub","Instagram"].map(x=><li key={x} className="flex justify-between gap-4"><span>{x}</span><span className="text-xs opacity-60"><T k="soon"/></span></li>)}</ul></div></div>
+<div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-ti/10 pt-6 text-xs"><p>© 2026 AbdElSalame Selimane</p><p className="eyebrow"><T k="sig"/></p></div></div></footer>}

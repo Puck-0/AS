@@ -9,3 +9,18 @@ pc:"Contact préféré",pt:"Type de projet",bd:"Budget",tl:"Délai",ex:"Exigence
 ar:{ah:"المنهج",ap:"ابدأ من المشكلة. احذف ما لا يفيد. وابنِ ما تبقّى جيدًا.",p1:"الوضوح",pd1:"كل شاشة تجيب عن سؤال واحد، ولا شيء ينافسه.",p2:"الدقة",pd2:"المسافات والتوقيت والخط تُقرَّر عن قصد ولا تُترك للافتراض.",p3:"المسؤولية",pd3:"شخص واحد مسؤول عن التصميم والكود والنتيجة.",
 rec:"ما تحصل عليه",rc:"خطة واضحة وبرمجيات تعمل ودعم صادق.",ov:"نظرة عامة",ch:"التحدي",so:"الحل",ft:"الميزات",gal:"المعرض",tc:"التقنيات",rel:"مشاريع ذات صلة",nolive:"لا يوجد رابط مباشر بعد.",dp:"نص تجريبي يصف الهدف والمنهج والنتيجة. يُستبدل بمحتوى المشروع الحقيقي.",
 pc:"وسيلة التواصل المفضلة",pt:"نوع المشروع",bd:"الميزانية",tl:"المدة",ex:"متطلبات إضافية",t1:"في أقرب وقت",t2:"خلال 1 إلى 3 أشهر",t3:"مرنة",cm:"اسم العميل · نوع المشروع",links:"مباشر",soon:"سيُضاف",view:"عرض المشروع",all:"الكل"}};
+Object.assign(X.en,{meta1:"Independent digital studio",meta2:"Websites · Apps · AI",q1:"Quiet interfaces.",q2:"Careful engineering.",
+prh:"Process",pr1:"Listen",prd1:"Start with your goals, constraints and audience.",pr2:"Shape",prd2:"Structure, visual direction and a clear plan.",pr3:"Build",prd3:"Careful engineering, reviewed along the way.",pr4:"Refine",prd4:"Testing, polishing and support after launch.",
+cbh:"Working together",cb:"Direct communication with the person doing the work. Scope and timeline are agreed before starting.",skh:"Technical interests",
+empty:"No projects in this category yet.",okt:"Preview only: your message was not sent.",errt:"Please fix the highlighted fields.",
+fdesc:"Independent digital studio for websites, applications and AI integrations.",sig:"Designed and built by hand.",fn:"Navigate",fc:"Contact",cta2:"Have an idea? Let’s shape it.",pih:"Selected experiments and demo work. Every entry is demonstration content until real projects are added."});
+Object.assign(X.fr,{meta1:"Studio numérique indépendant",meta2:"Sites · Apps · IA",q1:"Des interfaces discrètes.",q2:"Une ingénierie soignée.",
+prh:"Méthode",pr1:"Écouter",prd1:"Partir de vos objectifs, contraintes et publics.",pr2:"Façonner",prd2:"Structure, direction visuelle et plan clair.",pr3:"Construire",prd3:"Une ingénierie soignée, revue en cours de route.",pr4:"Affiner",prd4:"Tests, finitions et suivi après le lancement.",
+cbh:"Collaborer",cb:"Un échange direct avec la personne qui réalise le travail. Périmètre et délais sont convenus avant de commencer.",skh:"Intérêts techniques",
+empty:"Aucun projet dans cette catégorie pour le moment.",okt:"Aperçu seulement : votre message n’a pas été envoyé.",errt:"Veuillez corriger les champs signalés.",
+fdesc:"Studio numérique indépendant : sites web, applications et intégrations d’IA.",sig:"Conçu et réalisé à la main.",fn:"Navigation",fc:"Contact",cta2:"Une idée ? Façonnons-la.",pih:"Expériences et travaux de démonstration. Chaque entrée est du contenu de démonstration jusqu’à l’ajout de vrais projets."});
+Object.assign(X.ar,{meta1:"استوديو رقمي مستقل",meta2:"مواقع · تطبيقات · ذكاء اصطناعي",q1:"واجهات هادئة.",q2:"هندسة متقنة.",
+prh:"المنهجية",pr1:"الإصغاء",prd1:"البدء من أهدافك وقيودك وجمهورك.",pr2:"التشكيل",prd2:"بنية واتجاه بصري وخطة واضحة.",pr3:"البناء",prd3:"هندسة متقنة تُراجَع أثناء العمل.",pr4:"الصقل",prd4:"اختبار وتحسين ودعم بعد الإطلاق.",
+cbh:"العمل معًا",cb:"تواصل مباشر مع من ينفّذ العمل. يُتَّفق على النطاق والمدة قبل البدء.",skh:"اهتمامات تقنية",
+empty:"لا توجد مشاريع في هذه الفئة بعد.",okt:"معاينة فقط: لم تُرسل رسالتك.",errt:"يرجى تصحيح الحقول المحددة.",
+fdesc:"استوديو رقمي مستقل للمواقع والتطبيقات ودمج الذكاء الاصطناعي.",sig:"صُمِّم وبُني يدويًا.",fn:"التنقل",fc:"تواصل",cta2:"لديك فكرة؟ لنشكّلها معًا.",pih:"تجارب وأعمال تجريبية. كل ما يلي محتوى تجريبي إلى أن تُضاف مشاريع حقيقية."});

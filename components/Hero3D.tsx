@@ -9,9 +9,9 @@ for(let i=0;i<=M;i++){const u=i/M*Math.PI*2,h=u/2,ch=Math.cos(h),sh=Math.sin(h);
 for(let i=0;i<M;i++)for(let j=0;j<N;j++){const a=i*N+j,b=i*N+(j+1)%N,c=(i+1)*N+j,d=(i+1)*N+(j+1)%N;idx.push(a,c,b,b,c,d)}
 const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
 const nm=g.attributes.normal as THREE.BufferAttribute;for(let j=0;j<N;j++){const p=j,q=M*N+(j+N/2)%N,v=new THREE.Vector3(nm.getX(p)+nm.getX(q),nm.getY(p)+nm.getY(q),nm.getZ(p)+nm.getZ(q)).normalize();nm.setXYZ(p,v.x,v.y,v.z);nm.setXYZ(q,v.x,v.y,v.z)}return g}
-function Sculpture({mobile}:{mobile:boolean}){const g=useRef<THREE.Group>(null!),r=useRef<THREE.Mesh>(null!);const geo=useMemo(()=>ribbon(mobile?160:360,mobile?28:44),[mobile]);
+function Sculpture({mobile}:{mobile:boolean}){const en=useRef(0),g=useRef<THREE.Group>(null!),r=useRef<THREE.Mesh>(null!);const geo=useMemo(()=>ribbon(mobile?160:360,mobile?28:44),[mobile]);
 const rm=typeof window!=="undefined"&&matchMedia("(prefers-reduced-motion:reduce)").matches;
-useFrame(({pointer,clock})=>{if(rm)return;const t=clock.elapsedTime;g.current.rotation.y=-.35+Math.sin(t*.4)*.25+pointer.x*.5;g.current.rotation.x=.2-pointer.y*.25;r.current.rotation.z=t*.2});
+useFrame(({pointer,clock})=>{if(rm){g.current.scale.setScalar(1);return}const t=clock.elapsedTime;en.current+=(1-en.current)*.035;g.current.scale.setScalar(.8+.2*en.current);g.current.rotation.y=-.35+Math.sin(t*.4)*.25+pointer.x*.5;g.current.rotation.x=.2-pointer.y*.25;r.current.rotation.z=t*.2});
 return <group ref={g}><mesh ref={r} geometry={geo}><meshPhysicalMaterial color="#eef2f7" metalness={1} roughness={.06} clearcoat={1} clearcoatRoughness={.02} envMapIntensity={1.9}/></mesh>
 <mesh position={[0,.2,-1.6]}><boxGeometry args={[1.5,5.6,.35]}/><meshStandardMaterial color="#0b0d11" metalness={.7} roughness={.45}/></mesh>
 <mesh position={[0,.2,-2.2]}><torusGeometry args={[3.9,.012,8,200]}/><meshBasicMaterial color="#B9C3CF"/></mesh></group>}

@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";import {usePathname} from "next/navigation";import {useEffect,useState} from "react";
-import {T,useL,L} from "@/lib/i18n";
+import {motion} from "motion/react";import {T,useL,L} from "@/lib/i18n";
 const links=["home","projects","services","about","testimonials","contact"];const href=(k:string)=>k==="home"?"/":"/"+k;
 export default function Nav(){const p=usePathname(),{l,set}=useL();const[o,setO]=useState(false),[s,setS]=useState(false);
 useEffect(()=>{const f=()=>setS(scrollY>20);f();addEventListener("scroll",f,{passive:true});return()=>removeEventListener("scroll",f)},[]);
@@ -10,7 +10,7 @@ return <><header className={`sticky top-0 z-40 border-b transition duration-500 
 <Link href="/" aria-label="AbdElSalame Selimane" className="mr-auto flex items-center gap-3">
 <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#B9C3CF" strokeWidth="2"><path d="M3 29 14 3l4 9M8 20h8"/><path d="M29 8c-3-4-12-3-12 3 0 7 12 3 12 10 0 6-9 7-13 2"/></svg>
 <span className="display whitespace-nowrap text-[17px] sm:text-[21px]">AbdElSalame <i>Selimane</i></span></Link>
-<div className="hidden gap-7 text-sm text-muted lg:flex">{links.map(k=><Link key={k} href={href(k)} className={`transition duration-300 hover:text-warm ${(href(k)==="/"?p==="/":p.startsWith(href(k)))?"text-warm":""}`}><T k={k}/></Link>)}</div>
+<div className="hidden gap-7 text-sm text-muted lg:flex">{links.map(k=><Link key={k} href={href(k)} className={`relative py-1 transition duration-300 hover:text-warm ${(href(k)==="/"?p==="/":p.startsWith(href(k)))?"text-warm":""}`}><T k={k}/>{(href(k)==="/"?p==="/":p.startsWith(href(k)))&&<motion.span layoutId="nav-ul" transition={{duration:.4,ease:[.2,.7,.2,1]}} className="absolute inset-x-0 -bottom-0.5 h-px bg-ti"/>}</Link>)}</div>
 <div role="group" aria-label="Language" className="flex text-xs">{(["en","fr","ar"] as L[]).map(x=><button key={x} aria-pressed={l===x} onClick={()=>set(x)} className={`px-2 py-1.5 uppercase transition ${l===x?"text-ti":"text-muted hover:text-warm"}`}>{x}</button>)}</div>
 <Link href="/contact" className="btn hidden lg:inline-flex"><T k="start"/></Link>
 <button className="border border-steel px-3 py-2 text-xs lg:hidden" aria-expanded={o} onClick={()=>setO(!o)}>{o?"×":"≡"}</button></nav></header>

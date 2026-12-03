@@ -1,6 +1,7 @@
 "use client";
-import {useState} from "react";import {P} from "@/lib/data";import Card from "@/components/Card";import {T} from "@/lib/i18n";
-export default function Projects(){const cats=["All",...Array.from(new Set(P.map(p=>p.cat)))],[f,setF]=useState("All");
-return <div className="mx-auto max-w-[1280px] px-5 py-20 md:px-10"><h1 className="display text-[clamp(52px,9vw,140px)]"><T k="projects"/></h1>
-<div className="my-10 flex flex-wrap gap-2" role="group">{cats.map(c=><button key={c} aria-pressed={f===c} onClick={()=>setF(c)} className={`border px-4 py-2 text-xs transition duration-300 ${f===c?"border-ti bg-ti text-void":"border-steel text-muted hover:border-ti"}`}>{c}</button>)}</div>
-<div className="grid gap-x-8 gap-y-16 md:grid-cols-12">{P.filter(p=>f==="All"||p.cat===f).map((p,i)=><div key={p.slug} className={p.wide?"md:col-span-7":"md:col-span-5"}><div className={i%2?"md:mt-16":""}><Card p={p}/></div></div>)}</div></div>}
+import {useState} from "react";import {AnimatePresence,motion} from "motion/react";import {P} from "@/lib/data";import Card from "@/components/Card";import {T,useTx} from "@/lib/i18n";
+export default function Projects(){const t=useTx(),cats=["All",...Array.from(new Set(P.map(p=>p.cat)))],[f,setF]=useState("All"),list=P.filter(p=>f==="All"||p.cat===f);
+return <div className="mx-auto max-w-[1280px] px-5 pb-32 pt-20 md:px-10"><h1 className="display text-[clamp(52px,9vw,140px)]"><T k="projects"/></h1><p className="lead mt-6 text-muted"><T k="pih"/></p>
+<div className="my-12 flex flex-wrap gap-2" role="group">{cats.map(c=><button key={c} aria-pressed={f===c} onClick={()=>setF(c)} className={`border px-4 py-2.5 text-xs transition duration-300 ${f===c?"border-ti bg-ti text-void":"border-steel text-muted hover:border-ti hover:text-warm"}`}>{c==="All"?t("all"):c}</button>)}</div>
+<motion.div layout className="grid gap-x-8 gap-y-16 md:grid-cols-12"><AnimatePresence mode="popLayout">{list.map((p,i)=><motion.div layout key={p.slug} initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} exit={{opacity:0,scale:.97}} transition={{duration:.4,ease:[.2,.7,.2,1]}} className={p.wide?"md:col-span-7":"md:col-span-5"}><div className={i%2?"md:mt-16":""}><Card p={p}/></div></motion.div>)}</AnimatePresence></motion.div>
+{list.length===0&&<p className="border border-dashed border-steel p-10 text-center text-muted"><T k="empty"/></p>}</div>}
