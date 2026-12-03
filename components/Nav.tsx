@@ -4,14 +4,14 @@ import {T,useL,L} from "@/lib/i18n";
 const links=["home","projects","services","about","testimonials","contact"];const href=(k:string)=>k==="home"?"/":"/"+k;
 export default function Nav(){const p=usePathname(),{l,set}=useL();const[o,setO]=useState(false),[s,setS]=useState(false);
 useEffect(()=>{const f=()=>setS(scrollY>20);f();addEventListener("scroll",f,{passive:true});return()=>removeEventListener("scroll",f)},[]);
-useEffect(()=>setO(false),[p]);
-return <header className={`sticky top-0 z-40 border-b transition duration-500 ease-lux ${s?"border-steel bg-void/85 backdrop-blur-md":"border-transparent"}`}>
+useEffect(()=>setO(false),[p]);useEffect(()=>{document.body.style.overflow=o?"hidden":"";return()=>{document.body.style.overflow=""}},[o]);
+return <><header className={`sticky top-0 z-40 border-b transition duration-500 ease-lux ${s?"border-steel bg-void/85 backdrop-blur-md":"border-transparent"}`}>
 <nav aria-label="Main" className="mx-auto flex h-[68px] max-w-[1280px] items-center gap-8 px-5 md:px-10">
 <Link href="/" aria-label="AbdElSalame Selimane" className="mr-auto flex items-center gap-3">
 <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#B9C3CF" strokeWidth="2"><path d="M3 29 14 3l4 9M8 20h8"/><path d="M29 8c-3-4-12-3-12 3 0 7 12 3 12 10 0 6-9 7-13 2"/></svg>
-<span className="display text-[21px]">AbdElSalame <i>Selimane</i></span></Link>
+<span className="display whitespace-nowrap text-[17px] sm:text-[21px]">AbdElSalame <i>Selimane</i></span></Link>
 <div className="hidden gap-7 text-sm text-muted lg:flex">{links.map(k=><Link key={k} href={href(k)} className={`transition duration-300 hover:text-warm ${(href(k)==="/"?p==="/":p.startsWith(href(k)))?"text-warm":""}`}><T k={k}/></Link>)}</div>
 <div role="group" aria-label="Language" className="flex text-xs">{(["en","fr","ar"] as L[]).map(x=><button key={x} aria-pressed={l===x} onClick={()=>set(x)} className={`px-2 py-1.5 uppercase transition ${l===x?"text-ti":"text-muted hover:text-warm"}`}>{x}</button>)}</div>
 <Link href="/contact" className="btn hidden lg:inline-flex"><T k="start"/></Link>
-<button className="border border-steel px-3 py-2 text-xs lg:hidden" aria-expanded={o} onClick={()=>setO(!o)}>{o?"×":"≡"}</button></nav>
-{o&&<div className="fixed inset-0 top-[68px] z-30 flex flex-col justify-center gap-4 bg-void px-8 lg:hidden">{links.map(k=><Link key={k} href={href(k)} className="display text-5xl"><T k={k}/></Link>)}<Link href="/contact" className="btn mt-6 self-start"><T k="start"/></Link></div>}</header>}
+<button className="border border-steel px-3 py-2 text-xs lg:hidden" aria-expanded={o} onClick={()=>setO(!o)}>{o?"×":"≡"}</button></nav></header>
+{o&&<div className="fixed inset-0 top-[68px] z-30 flex flex-col justify-center gap-4 overflow-y-auto bg-void px-8 lg:hidden">{links.map(k=><Link key={k} href={href(k)} className="display text-5xl"><T k={k}/></Link>)}<Link href="/contact" className="btn mt-6 self-start"><T k="start"/></Link></div>}</>}
