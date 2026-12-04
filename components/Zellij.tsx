@@ -30,7 +30,13 @@ export function ZTop(){return <div aria-hidden className="zl zl-top"><Tiling a={
 // A soft corner of tiles bleeding in from a section edge (side = "end" | "start").
 export function ZCorner({side="end",top=true}:{side?:"end"|"start";top?:boolean}){return <div aria-hidden className={`zl zl-corner zl-${side} ${top?"zl-t":"zl-b"}`}><Tiling a={34}/></div>}
 // A one-row band of tiles used as a section divider.
-export function Frieze(){const a=20,P=a*(1+Math.SQRT2);return <div aria-hidden className="zl-frieze" style={{height:Math.round(P)}}><Tiling a={a} offsetY={P/2}/></div>}
+export function Frieze({full=false}:{full?:boolean}){const a=20,P=a*(1+Math.SQRT2);return <div aria-hidden className={"zl-frieze"+(full?" full":"")} style={{height:Math.round(P)}}><Tiling a={a} offsetY={P/2}/></div>}
+// Small tile corner inside a card (parent needs position:relative + isolation:isolate, as .surface has).
+export function ZCard(){return <div aria-hidden className="zl zl-card"><Tiling a={22}/></div>}
+// A tall strip of tiles along one edge of a block, fading toward the text (parent needs relative + isolate).
+export function ZEdge({side="end"}:{side?:"end"|"start"}){return <div aria-hidden className={`zl zl-edge zl-e-${side}`}><Tiling a={36}/></div>}
+// The closing field of tiles behind the footer: dense at the very bottom, thinning upward.
+export function ZFoot(){return <div aria-hidden className="zl zl-foot"><Tiling a={30}/></div>}
 // A sixteen-pointed rosette (as in Tlemcen and Fez panels) used once, behind the closing call to action.
 const RO:Shape[]=(()=>{const R=330,o:Shape[]=[],s:Pt[]=[];
  for(let k=0;k<16;k++){s.push(pt(0,0,.30*R,22.5*k));s.push(pt(0,0,.16*R,22.5*k+11.25))}
