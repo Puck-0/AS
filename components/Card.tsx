@@ -6,4 +6,4 @@ return <Link href={`/projects/${p.slug}`} className={`group block ${cls}`}>
 <div className="absolute inset-0 transition duration-[900ms] ease-lux group-hover:scale-[1.05]"><ProjectVisual p={p}/></div>
 <span className="absolute start-3 top-3 bg-void/70 px-2 py-0.5 text-[11px] text-ti"><T k={p.slug+"_badge"}/></span>
 <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{background:"radial-gradient(340px circle at var(--mx,50%) var(--my,30%),rgba(185,195,207,.18),transparent 60%)"}}/></motion.div>
-<h3 className="display mt-4 text-3xl transition group-hover:text-ti">{p.name}</h3><p className="text-sm text-arctic"><T k={"c_"+p.cat}/> · {p.tech.join(" · ")}</p></Link>}
+<h3 className="display mt-4 text-3xl transition group-hover:text-ti"><T k={p.slug+"_name"}/></h3><p className="text-sm text-arctic"><T k={"c_"+p.cat}/> · {p.tech.join(" · ")}</p></Link>}
