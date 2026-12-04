@@ -5,7 +5,7 @@ export const SITE={
  linkedin:"",       // full URL
  github:"",         // full URL
  instagram:"",      // full URL
- web3formsKey:"",   // free access key from https://web3forms.com : turns the contact form on
+ web3formsKey:"8714307a-0137-4a84-8aa6-f2358d8ce5d7",   // free access key from https://web3forms.com : turns the contact form on
  showTestimonials:false, // set true only when you have real reviews
 };
 export const SITE_URL=(process.env.SITE_URL||"http://localhost:3000").replace(/\/$/,"");
