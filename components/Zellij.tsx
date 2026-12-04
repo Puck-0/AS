@@ -25,8 +25,6 @@ const cache:Record<number,ReturnType<typeof tile>>={};
 function Tiling({a,offsetY=0}:{a:number;offsetY?:number}){
  const id="z"+useId().replace(/[^a-zA-Z0-9]/g,""),t=cache[a]??(cache[a]=tile(a));
  return <svg aria-hidden focusable="false" width="100%" height="100%"><defs><pattern id={id} patternUnits="userSpaceOnUse" width={t.P*2} height={t.P*2} patternTransform={`translate(0 ${f(offsetY)})`}>{t.out.map((s,i)=><polygon key={i} points={s.p} fill={s.c}/>)}</pattern></defs><rect width="100%" height="100%" fill={C.g}/><rect width="100%" height="100%" fill={`url(#${id})`}/></svg>}
-// The studio signature motif: the eight-pointed khatam, two squares turned 45 degrees. Used as a numbering marker and signature.
-export function Khatam({className=""}:{className?:string}){return <svg aria-hidden focusable="false" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" strokeWidth="1.1" className={className}><rect x="-7" y="-7" width="14" height="14"/><rect x="-7" y="-7" width="14" height="14" transform="rotate(45)"/></svg>}
 // Tiles hanging from the top edge of every page; they fade out downward so they never sit behind the hero flower or the headings.
 export function ZTop(){return <div aria-hidden className="zl zl-top"><Tiling a={38}/></div>}
 // A soft corner of tiles bleeding in from a section edge (side = "end" | "start").
