@@ -23,3 +23,8 @@ html,body{max-width:100%;overflow-x:clip}
 }
 .surface{position:relative;overflow:hidden}.surface::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px 200px at 18% 0%,rgba(141,170,198,.08),transparent 70%)}
 .surface:hover{border-color:rgba(185,195,207,.22);transition:border-color .4s}
+
+.lotus{display:flex;align-items:center;justify-content:center;width:100%;mix-blend-mode:screen}
+.lotus-tilt{width:100%;max-width:720px;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.lotus-img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 80%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 80%,transparent 100%);animation:lotus-float 8s ease-in-out infinite}
+@keyframes lotus-float{50%{transform:translateY(-10px)}}
