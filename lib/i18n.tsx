@@ -32,10 +32,11 @@ export const useL=()=>useContext(C);
 export function Providers({children}:{children:ReactNode}){const[l,setL]=useState<L>("en");
 useEffect(()=>{try{const v=localStorage.getItem("lang");if(v==="en"||v==="fr"||v==="ar")setL(v)}catch{}},[]);
 const set=(v:L)=>{setL(v);try{localStorage.setItem("lang",v)}catch{}};
-useEffect(()=>{const h=document.documentElement;h.lang=l;h.dir=l==="ar"?"rtl":"ltr";document.body.classList.toggle("ar",l==="ar")},[l]);
+useEffect(()=>{const h=document.documentElement;h.lang=l;h.dir="ltr";document.body.classList.toggle("ar",l==="ar")},[l]);
 return <C.Provider value={{l,set}}><MotionConfig reducedMotion="user">{children}</MotionConfig></C.Provider>}
-export function T({k,className}:{k:string;className?:string}){const{l}=useL();
-return <span className={className}>{tr(l,k)}</span>}
+// Arabic is isolated and set RTL at text level only; the page layout is never mirrored.
+export function T({k,className}:{k:string;className?:string}){const{l}=useL();const ar=l==="ar";
+return <span className={(className?className+" ":"")+(ar?"ar-t":"")||undefined} dir={ar?"rtl":undefined} style={ar?{unicodeBidi:"isolate"}:undefined}>{tr(l,k)}</span>}
 export const useTx=()=>{const{l}=useL();return (k:string)=>tr(l,k)};
 
 Object.assign(X.en,{phone:"Phone (optional)",sendlive:"Send message",sending:"Sending…",sent:"Thank you. Your message was sent.",failed:"The message could not be sent. Please try again.",privacy:"Privacy",privnote:"Your details are used only to reply to your request.",skip:"Skip to content",

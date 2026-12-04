@@ -13,15 +13,15 @@ return <div className="mx-auto grid max-w-[1280px] gap-16 px-5 pb-32 pt-20 md:px
 <form noValidate className="surface grid gap-5 self-start p-6 md:p-10" onSubmit={ev=>{ev.preventDefault();if(st==="sending")return;const form=ev.currentTarget,d=new FormData(form),r:Record<string,boolean>={};["name","email","msg"].forEach(k=>{r[k]=!String(d.get(k)||"").trim()});if(!r.email&&!/^\S+@\S+\.\S+$/.test(String(d.get("email"))))r.email=true;setE(r);if(Object.values(r).some(Boolean)){setSt("idle");return}send(form,d)}}>
 <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden/>
 {!live&&<p className="border border-dashed border-steel p-3 text-sm text-arctic"><T k="prev"/></p>}{Object.values(e).some(Boolean)&&<p role="alert" className="border border-red-300/40 p-3 text-sm text-red-300"><T k="errt"/></p>}
-<div>{L("name","name")}<input id="name" name="name" autoComplete="name" aria-invalid={!!e.name} className={c("name")}/>{Er("name")}</div>
+<div>{L("name","name")}<input id="name" name="name" dir="auto" autoComplete="name" aria-invalid={!!e.name} className={c("name")}/>{Er("name")}</div>
 <div>{L("email","email")}<input id="email" name="email" type="email" autoComplete="email" aria-invalid={!!e.email} className={c("email")}/>{Er("email")}</div>
 <div>{L("phone","phone")}<input id="phone" name="phone" type="tel" dir="ltr" autoComplete="tel" className={c("phone")}/></div>
 <div className="grid gap-5 sm:grid-cols-2"><div>{L("pc","pc")}<select id="pc" name="pc" className={c("pc")}><option>Email</option><option>WhatsApp</option><option>Phone</option></select></div>
 <div>{L("pt","pt")}<select id="pt" name="pt" className={c("pt")}>{[1,2,3,4,5,6,7].map(i=><option key={i}>{t("s"+i)}</option>)}</select></div>
 <div>{L("bd","bd")}<select id="bd" name="bd" className={c("bd")}><option>—</option><option>&lt; 1k</option><option>1k – 5k</option><option>5k +</option></select></div>
 <div>{L("tl","tl")}<select id="tl" name="tl" className={c("tl")}><option>{t("t1")}</option><option>{t("t2")}</option><option>{t("t3")}</option></select></div></div>
-<div>{L("msg","msg")}<textarea id="msg" name="msg" rows={5} aria-invalid={!!e.msg} className={c("msg")}/>{Er("msg")}</div>
-<div>{L("ex","ex")}<textarea id="ex" name="ex" rows={3} className={c("ex")}/></div>
+<div>{L("msg","msg")}<textarea id="msg" name="msg" dir="auto" rows={5} aria-invalid={!!e.msg} className={c("msg")}/>{Er("msg")}</div>
+<div>{L("ex","ex")}<textarea id="ex" name="ex" dir="auto" rows={3} className={c("ex")}/></div>
 <p className="text-xs text-muted"><T k="privnote"/> <Link href="/privacy" className="text-ti underline"><T k="privacy"/></Link></p>
 <button type="submit" disabled={st==="sending"} className="btn self-start">{t(st==="sending"?"sending":live?"sendlive":"send")}</button>
 <div role="status" aria-live="polite">{(st==="sent"||st==="preview"||st==="failed")&&<p className={`border p-3 text-sm ${st==="failed"?"border-red-300/40 text-red-300":"border-arctic/40 text-arctic"}`}>{t(st==="sent"?"sent":st==="failed"?"failed":"okt")}</p>}</div></form></div>}
