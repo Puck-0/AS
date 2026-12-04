@@ -14,4 +14,4 @@ openGraph:{type:"website",siteName:name,title:name+" · Independent Digital Stud
 twitter:{card:"summary_large_image",images:[SITE_URL+"/og.jpg"]}};
 const ld={"@context":"https://schema.org","@type":"ProfessionalService",name,description:desc,url:SITE_URL+"/",image:SITE_URL+"/og.jpg"};
 export default function Root({children}:{children:React.ReactNode}){
-return <html lang="en" className={`${serif.variable} ${sans.variable} ${ar.variable} ${arD.variable} ${mono.variable}`}><body><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(ld)}}/><Providers><Skip/><Nav/><main id="content" className="relative"><ZTop/>{children}</main><Footer/></Providers></body></html>}
+return <html lang="en" className={`${serif.variable} ${sans.variable} ${ar.variable} ${arD.variable} ${mono.variable}`}><body><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(ld)}}/><Providers><Skip/><Nav/><main id="content" className="relative isolate"><ZTop/>{children}</main><Footer/></Providers></body></html>}
