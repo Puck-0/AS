@@ -28,7 +28,7 @@ html,body{max-width:100%;overflow-x:clip}
 .surface{position:relative;overflow:hidden;isolation:isolate}.surface::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px 200px at 18% 0%,rgba(141,170,198,.08),transparent 70%)}
 .surface:hover{border-color:rgba(185,195,207,.22);transition:border-color .4s}
 
-.lotus{position:absolute;left:50%;top:44%;width:138vw;max-width:900px;translate:-50% calc(-50% + var(--drift,0px));pointer-events:none;opacity:calc(var(--fade,1)*.7);animation:lotus-in 1.8s cubic-bezier(.2,.7,.2,1) both}
+.lotus{mix-blend-mode:screen;position:absolute;left:50%;top:44%;width:138vw;max-width:900px;translate:-50% calc(-50% + var(--drift,0px));pointer-events:none;opacity:calc(var(--fade,1)*.7);animation:lotus-in 1.8s cubic-bezier(.2,.7,.2,1) both}
 @media (min-width:1024px){.lotus{left:auto;right:-5%;top:48%;width:70%;translate:0 calc(-50% + var(--drift,0px));opacity:calc(var(--fade,1)*.95)}}
 .lotus-video{display:block;width:100%;height:auto;aspect-ratio:6/5;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 68%,transparent 99%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 68%,transparent 99%)}
 @keyframes lotus-in{from{scale:.96;filter:blur(8px)}to{scale:1;filter:blur(0)}}
@@ -42,7 +42,7 @@ html,body{max-width:100%;overflow-x:clip}
 /* Zellij background: quiet tonal-black tiles, only in a few places, always fading out. */
 .zl{position:absolute;pointer-events:none;z-index:0}
 .zl svg{display:block}
-.zl-top{left:0;top:0;width:100%;height:230px;-webkit-mask-image:radial-gradient(ellipse 85% 100% at 50% 0%,#000 0%,rgba(0,0,0,.55) 42%,transparent 100%);mask-image:radial-gradient(ellipse 85% 100% at 50% 0%,#000 0%,rgba(0,0,0,.55) 42%,transparent 100%);z-index:-1}
+.zl-top{left:0;top:0;width:100%;height:230px;-webkit-mask-image:radial-gradient(ellipse 85% 100% at 50% 0%,#000 0%,rgba(0,0,0,.55) 42%,transparent 100%);mask-image:radial-gradient(ellipse 85% 100% at 50% 0%,#000 0%,rgba(0,0,0,.55) 42%,transparent 100%);z-index:0}
 @media (min-width:768px){.zl-top{height:380px}}
 .zl-corner{width:min(100vw,620px);height:min(52vw,420px);z-index:0}
 .zl-corner.zl-end{inset-inline-end:0}.zl-corner.zl-start{inset-inline-start:0}
@@ -63,3 +63,6 @@ html,body{max-width:100%;overflow-x:clip}
 
 /* Footer tiles sit deeper in the dark so the text stays the focus. */
 .foot-copy .zl-frieze{filter:brightness(.62)}
+
+/* Page content paints above the top tiles without isolating <main>, so the lotus can blend with the real page background. */
+main>*:not(.zl){position:relative}
