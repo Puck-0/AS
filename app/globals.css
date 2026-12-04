@@ -7,6 +7,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 body.ar{font-family:var(--f-sans),var(--f-ar),system-ui,sans-serif}
 body.ar .display{font-family:var(--f-serif),var(--f-ar),serif}
 body.ar .eyebrow,body.ar .idx,body.ar .font-mono{font-family:var(--f-mono),var(--f-ar),ui-monospace,monospace}
+.display{@apply font-serif font-normal;line-height:.98;letter-spacing:-.03em;font-optical-sizing:auto;text-wrap:balance}
 .ar-t{letter-spacing:0;word-spacing:.06em;line-height:1.9}
 .display .ar-t{font-weight:300;line-height:1.4}
 .eyebrow{@apply font-mono text-[11px] uppercase text-muted;letter-spacing:.22em}
