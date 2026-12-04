@@ -3,12 +3,13 @@ import Link from "next/link";import {motion} from "motion/react";
 import {T} from "@/lib/i18n";import {P} from "@/lib/data";import Card from "@/components/Card";import {Reveal} from "@/components/Reveal";import HeroLotus from "@/components/HeroLotus";
 const W="mx-auto max-w-[1280px] px-5 md:px-10",E=[.2,.7,.2,1] as const;
 export default function Home(){return <>
-<section className={`${W} relative grid min-h-[calc(100svh-68px)] items-center gap-4 pb-20 lg:grid-cols-[1.05fr_1fr]`}>
-<div><motion.p initial={{opacity:0}} animate={{opacity:1}} transition={{duration:.6,delay:.1}} className="eyebrow mb-8 flex items-center gap-3"><span className="h-px w-8 bg-ti/60"/><T k="meta1"/></motion.p>
+<section className={`${W} relative grid min-h-[calc(100svh-68px)] items-center pb-20`}>
+<HeroLotus/>
+<div className="hero-copy lg:max-w-[62%]"><motion.p initial={{opacity:0}} animate={{opacity:1}} transition={{duration:.6,delay:.1}} className="eyebrow mb-8 flex items-center gap-3"><span className="h-px w-8 bg-ti/60"/><T k="meta1"/></motion.p>
 <motion.h1 initial={{opacity:0,y:36,filter:"blur(10px)"}} animate={{opacity:1,y:0,filter:"blur(0px)"}} transition={{duration:1,delay:.15,ease:E}} className="display text-[clamp(44px,7.2vw,116px)]"><T k="h1"/></motion.h1>
 <motion.p initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:.8,delay:.45,ease:E}} className="lead mt-8 text-muted"><T k="hp"/></motion.p>
 <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:.8,delay:.6,ease:E}} className="mt-10 flex flex-wrap gap-3"><Link href="/projects" className="btn"><T k="explore"/></Link><Link href="/contact" className="btn ghost"><T k="start"/></Link></motion.div></div>
-<div className="flex items-center justify-center lg:h-[72vh]" role="img" aria-label="Sculptural lotus in layered silver and champagne metal"><HeroLotus/></div>
+
 <div className="eyebrow absolute bottom-6 hidden w-full items-center justify-between pr-10 md:flex"><span><T k="meta2"/></span><span className="flex items-center gap-3">Scroll<span className="h-8 w-px bg-gradient-to-b from-ti to-transparent"/></span></div></section>
 <section className={`${W} sec hair`}><Reveal><p className="idx mb-10">01</p></Reveal><div className="grid gap-10 lg:grid-cols-[7fr_5fr] lg:items-end"><Reveal><h2 className="display text-[clamp(44px,8.4vw,136px)]"><T k="q1"/><span className="block text-ti/90 lg:ps-[14%]"><i><T k="q2"/></i></span></h2></Reveal><Reveal d={.15}><p className="lead"><T k="ip"/></p></Reveal></div></section>
 <section className={`${W} pb-[clamp(88px,13vw,190px)]`}><div className="mb-14 flex items-end justify-between gap-6"><h2 className="display text-[clamp(38px,5vw,76px)]"><T k="fh"/></h2><Link href="/projects" className="shrink-0 text-sm text-ti"><T k="view"/> →</Link></div>

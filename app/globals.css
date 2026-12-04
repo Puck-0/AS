@@ -24,7 +24,12 @@ html,body{max-width:100%;overflow-x:clip}
 .surface{position:relative;overflow:hidden}.surface::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px 200px at 18% 0%,rgba(141,170,198,.08),transparent 70%)}
 .surface:hover{border-color:rgba(185,195,207,.22);transition:border-color .4s}
 
-.lotus{display:flex;align-items:center;justify-content:center;width:100%;mix-blend-mode:screen}
-.lotus-tilt{width:100%;max-width:720px;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.lotus-img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 80%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 80%,transparent 100%);animation:lotus-float 8s ease-in-out infinite}
-@keyframes lotus-float{50%{transform:translateY(-10px)}}
+.lotus{position:absolute;left:50%;top:44%;width:135vw;max-width:960px;transform:translate(-50%,-50%);pointer-events:none;opacity:.62}
+@media (min-width:1024px){.lotus{left:auto;right:-6%;top:48%;width:72%;transform:translateY(-50%);opacity:.85}[dir=rtl] .lotus{right:auto;left:-6%}}
+.lotus-body{position:relative;animation:lotus-sway 11s ease-in-out infinite}
+.lotus-img{display:block;width:100%;height:auto}
+.lotus-light{position:absolute;inset:0;mix-blend-mode:overlay;-webkit-mask-size:100% 100%;mask-size:100% 100%;background:linear-gradient(105deg,transparent 38%,rgba(255,244,228,.95) 50%,transparent 62%) no-repeat;background-size:300% 100%;animation:lotus-shine 6s ease-in-out infinite}
+@keyframes lotus-sway{0%,100%{transform:translateY(12px) rotate(-3.5deg) scale(.97)}50%{transform:translateY(-16px) rotate(3.5deg) scale(1.05)}}
+@keyframes lotus-shine{0%{background-position:100% 0}70%,100%{background-position:0 0}}
+.hero-copy{position:relative;z-index:10;text-shadow:0 2px 24px rgba(9,10,12,.95),0 0 6px rgba(9,10,12,.7)}
+.hero-copy .btn{text-shadow:none}
