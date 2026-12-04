@@ -1,6 +1,6 @@
 "use client";
 import {T} from "@/lib/i18n";import {Reveal} from "@/components/Reveal";
-const tech=["Next.js","React","TypeScript","Tailwind CSS","Three.js","React Native"];
+const tech=["React","TypeScript","Next.js","Tailwind CSS","Vite","Capacitor","Supabase","PostgreSQL"];
 export default function About(){return <div className="mx-auto max-w-[1280px] px-5 pb-32 pt-20 md:px-10"><p className="eyebrow mb-8"><T k="about"/></p>
 <h1 className="display text-[clamp(52px,13vw,210px)]">AbdElSalame<br/><i className="text-ti md:ps-[12%]">Selimane</i></h1>
 <div className="mt-24 grid gap-14 lg:grid-cols-[5fr_7fr]"><svg width="120" height="120" viewBox="0 0 32 32" fill="none" stroke="#B9C3CF" strokeWidth=".6" aria-hidden><path d="M3 29 14 3l4 9M8 20h8"/><path d="M29 8c-3-4-12-3-12 3 0 7 12 3 12 10 0 6-9 7-13 2"/></svg><div><p className="lead"><T k="abp"/></p><p className="display mt-12 text-[clamp(26px,3vw,42px)] text-warm/90"><T k="ap"/></p></div></div>

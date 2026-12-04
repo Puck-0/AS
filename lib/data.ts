@@ -1,8 +1,8 @@
-export type Project={slug:string;name:string;cat:string;tech:string;wide?:boolean};
+// Real projects only. Add a project: append an entry here and its text keys (`<slug>_tag|badge|ov|ch|so|status|f1..fN`) in lib/extra.ts (en, fr, ar).
+// `image` (a real screenshot in /public/projects) replaces the icon tile when provided.
+export type Cat="websites"|"webapps"|"mobile"|"desktop"|"tools"|"experiments";
+export type Project={slug:string;name:string;cat:Cat;tech:string[];stack:string[];features:number;wide?:boolean;icon?:string;image?:string;link?:string};
 export const P:Project[]=[
-{slug:"atlas",name:"Atlas",cat:"Web apps",tech:"Next.js · TypeScript",wide:true},
-{slug:"meridian",name:"Meridian",cat:"Websites",tech:"React · Tailwind"},
-{slug:"lumen",name:"Lumen",cat:"Mobile apps",tech:"React Native"},
-{slug:"quill",name:"Quill",cat:"Digital tools",tech:"TypeScript · AI",wide:true},
-{slug:"orbit",name:"Orbit",cat:"Experiments",tech:"Three.js"}];
-// DEMO CONTENT: replace with real projects (Phase 2: fetched from the database).
+{slug:"margins",name:"Margins",cat:"mobile",wide:true,features:6,icon:"/projects/margins-icon.png",
+ tech:["React","TypeScript","Capacitor"],
+ stack:["React 18","TypeScript","Vite","Capacitor 8","epub.js","PDF.js","IndexedDB","Zustand","Supabase","GitHub Actions"]}];
