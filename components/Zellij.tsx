@@ -1,0 +1,40 @@
+import {useId} from "react";
+// Tlemcen-inspired zellij in near-black tones. Tiles differ by a few percent of luminance; the darker grout shows between pieces.
+const C={a:"#1E2229",b:"#161920",k:"#0D0F13",s:"#191C22",g:"#040405",c:"#1A1F26"};
+type Pt=[number,number];type Shape={c:string;p:string};
+const f=(n:number)=>Math.round(n*10)/10;
+const pt=(cx:number,cy:number,r:number,d:number):Pt=>[cx+r*Math.cos(d*Math.PI/180),cy+r*Math.sin(d*Math.PI/180)];
+const shrink=(p:Pt[],k:number):Pt[]=>{const cx=p.reduce((s,q)=>s+q[0],0)/p.length,cy=p.reduce((s,q)=>s+q[1],0)/p.length;return p.map(([x,y])=>[cx+(x-cx)*k,cy+(y-cy)*k] as Pt)};
+const str=(p:Pt[])=>p.map(([x,y])=>f(x)+","+f(y)).join(" ");
+const sh=(c:string,p:Pt[],k:number):Shape=>({c,p:str(shrink(p,k))});
+const COS=Math.cos(22.5*Math.PI/180);
+// One 4.8.8 cell: an octagon holding an eight-pointed star (khatam) + 8 kites. P = distance between octagon centres.
+function octagon(cx:number,cy:number,P:number,col:string):Shape[]{
+ const ap=P/2,R=ap/COS,r=ap*0.7071/COS,out:Shape[]=[],star:Pt[]=[];
+ for(let k=0;k<8;k++){star.push(pt(cx,cy,ap,45*k));star.push(pt(cx,cy,r,45*k+22.5))}
+ out.push(sh(col,star,.975));
+ for(let k=0;k<8;k++)out.push(sh(C.k,[pt(cx,cy,ap,45*k),pt(cx,cy,R,45*k+22.5),pt(cx,cy,ap,45*(k+1)),pt(cx,cy,r,45*k+22.5)],.94));
+ return out}
+function tile(a:number){
+ const P=a*(1+Math.SQRT2),h=a/Math.SQRT2,out:Shape[]=[];
+ for(let i=0;i<=2;i++)for(let j=0;j<=2;j++)out.push(...octagon(i*P,j*P,P,(i+j)%2?C.b:C.a));
+ for(let i=0;i<2;i++)for(let j=0;j<2;j++){const x=i*P+P/2,y=j*P+P/2;out.push(sh(C.s,[[x+h,y],[x,y+h],[x-h,y],[x,y-h]],.94))}
+ return {P,out}}
+const cache:Record<number,ReturnType<typeof tile>>={};
+function Tiling({a,offsetY=0}:{a:number;offsetY?:number}){
+ const id="z"+useId().replace(/[^a-zA-Z0-9]/g,""),t=cache[a]??(cache[a]=tile(a));
+ return <svg aria-hidden focusable="false" width="100%" height="100%"><defs><pattern id={id} patternUnits="userSpaceOnUse" width={t.P*2} height={t.P*2} patternTransform={`translate(0 ${f(offsetY)})`}>{t.out.map((s,i)=><polygon key={i} points={s.p} fill={s.c}/>)}</pattern></defs><rect width="100%" height="100%" fill={C.g}/><rect width="100%" height="100%" fill={`url(#${id})`}/></svg>}
+// A soft corner of tiles that fades into the page background.
+export function ZPocket(){return <div aria-hidden className="zl zl-pocket"><Tiling a={46}/></div>}
+// A one-row band of tiles used as a section divider.
+export function Frieze(){const a=20,P=a*(1+Math.SQRT2);return <div aria-hidden className="zl-frieze" style={{height:Math.round(P)}}><Tiling a={a} offsetY={P/2}/></div>}
+// A sixteen-pointed rosette (as in Tlemcen and Fez panels) used once, behind the closing call to action.
+const RO:Shape[]=(()=>{const R=330,o:Shape[]=[],s:Pt[]=[];
+ for(let k=0;k<16;k++){s.push(pt(0,0,.30*R,22.5*k));s.push(pt(0,0,.16*R,22.5*k+11.25))}
+ o.push(sh(C.c,s,.97));
+ for(let k=0;k<16;k++){const t=22.5*k,ph=t+11.25;
+  o.push(sh(k%2?C.b:C.a,[pt(0,0,.32*R,t),pt(0,0,.47*R,t-8),pt(0,0,.66*R,t),pt(0,0,.47*R,t+8)],.95));
+  o.push(sh(C.k,[pt(0,0,.45*R,ph),pt(0,0,.68*R,ph-6),pt(0,0,.9*R,ph),pt(0,0,.68*R,ph+6)],.92));
+  o.push(sh(C.s,[pt(0,0,.69*R,t),pt(0,0,.8*R,t-4.5),pt(0,0,.97*R,t),pt(0,0,.8*R,t+4.5)],.9))}
+ return o})();
+export function Rosette(){return <div aria-hidden className="zl zl-rosette"><svg viewBox="-340 -340 680 680" focusable="false" width="100%" height="100%">{RO.map((s,i)=><polygon key={i} points={s.p} fill={s.c}/>)}</svg></div>}
