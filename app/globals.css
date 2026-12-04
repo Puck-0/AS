@@ -65,3 +65,6 @@ html,body{max-width:100%;overflow-x:clip}
 /* Hero lighting: a cool halo behind the bloom and a soft contact shadow beneath it, so it reads as an object on a plinth. */
 .lotus-glow{position:absolute;inset:-6% -4% 6%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(141,170,198,.17),rgba(141,170,198,.05) 58%,transparent 80%)}
 .lotus-floor{position:absolute;left:14%;right:14%;bottom:-3%;height:12%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);filter:blur(14px)}
+/* Footer tiles sit deeper in the dark so the text stays the focus. */
+.zl-foot{opacity:.4}
+.foot-copy .zl-frieze{opacity:.55}
