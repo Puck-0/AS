@@ -1,6 +1,7 @@
+"use client";
 import {useId} from "react";
 // Tlemcen-inspired zellij in near-black tones. Tiles differ by a few percent of luminance; the darker grout shows between pieces.
-const C={a:"#1E2229",b:"#161920",k:"#0D0F13",s:"#191C22",g:"#040405",c:"#1A1F26"};
+const C={a:"#242A33",b:"#1A1E25",k:"#0E1115",s:"#1D2128",g:"#040405",c:"#1F252D"};
 type Pt=[number,number];type Shape={c:string;p:string};
 const f=(n:number)=>Math.round(n*10)/10;
 const pt=(cx:number,cy:number,r:number,d:number):Pt=>[cx+r*Math.cos(d*Math.PI/180),cy+r*Math.sin(d*Math.PI/180)];
@@ -24,8 +25,10 @@ const cache:Record<number,ReturnType<typeof tile>>={};
 function Tiling({a,offsetY=0}:{a:number;offsetY?:number}){
  const id="z"+useId().replace(/[^a-zA-Z0-9]/g,""),t=cache[a]??(cache[a]=tile(a));
  return <svg aria-hidden focusable="false" width="100%" height="100%"><defs><pattern id={id} patternUnits="userSpaceOnUse" width={t.P*2} height={t.P*2} patternTransform={`translate(0 ${f(offsetY)})`}>{t.out.map((s,i)=><polygon key={i} points={s.p} fill={s.c}/>)}</pattern></defs><rect width="100%" height="100%" fill={C.g}/><rect width="100%" height="100%" fill={`url(#${id})`}/></svg>}
-// A soft corner of tiles that fades into the page background.
-export function ZPocket(){return <div aria-hidden className="zl zl-pocket"><Tiling a={46}/></div>}
+// Tiles hanging from the top edge of every page; they fade out downward so they never sit behind the hero flower or the headings.
+export function ZTop(){return <div aria-hidden className="zl zl-top"><Tiling a={38}/></div>}
+// A soft corner of tiles bleeding in from a section edge (side = "end" | "start").
+export function ZCorner({side="end",top=true}:{side?:"end"|"start";top?:boolean}){return <div aria-hidden className={`zl zl-corner zl-${side} ${top?"zl-t":"zl-b"}`}><Tiling a={34}/></div>}
 // A one-row band of tiles used as a section divider.
 export function Frieze(){const a=20,P=a*(1+Math.SQRT2);return <div aria-hidden className="zl-frieze" style={{height:Math.round(P)}}><Tiling a={a} offsetY={P/2}/></div>}
 // A sixteen-pointed rosette (as in Tlemcen and Fez panels) used once, behind the closing call to action.

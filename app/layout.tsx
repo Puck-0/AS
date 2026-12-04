@@ -2,7 +2,7 @@ import type {Metadata} from "next";
 import {Instrument_Serif,Geist,Geist_Mono,IBM_Plex_Sans_Arabic} from "next/font/google";
 import "./globals.css";
 import {SITE_URL} from "@/lib/config";import Skip from "@/components/Skip";
-import {Providers} from "@/lib/i18n";import Nav from "@/components/Nav";import Footer from "@/components/Footer";
+import {Providers} from "@/lib/i18n";import Nav from "@/components/Nav";import Footer from "@/components/Footer";import {ZTop} from "@/components/Zellij";
 const serif=Instrument_Serif({subsets:["latin"],weight:"400",style:["normal","italic"],variable:"--f-serif"});
 const sans=Geist({subsets:["latin"],variable:"--f-sans"});
 const mono=Geist_Mono({subsets:["latin"],variable:"--f-mono"});
@@ -13,4 +13,4 @@ openGraph:{type:"website",siteName:name,title:name+" · Independent Digital Stud
 twitter:{card:"summary_large_image",images:[SITE_URL+"/og.jpg"]}};
 const ld={"@context":"https://schema.org","@type":"ProfessionalService",name,description:desc,url:SITE_URL+"/",image:SITE_URL+"/og.jpg"};
 export default function Root({children}:{children:React.ReactNode}){
-return <html lang="en" className={`${serif.variable} ${sans.variable} ${ar.variable} ${mono.variable}`}><body><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(ld)}}/><Providers><Skip/><Nav/><main id="content">{children}</main><Footer/></Providers></body></html>}
+return <html lang="en" className={`${serif.variable} ${sans.variable} ${ar.variable} ${mono.variable}`}><body><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(ld)}}/><Providers><Skip/><Nav/><main id="content" className="relative isolate"><ZTop/>{children}</main><Footer/></Providers></body></html>}
