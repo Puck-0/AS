@@ -28,11 +28,12 @@ html,body{max-width:100%;overflow-x:clip}
 .surface{position:relative;overflow:hidden;isolation:isolate}.surface::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px 200px at 18% 0%,rgba(141,170,198,.08),transparent 70%)}
 .surface:hover{border-color:rgba(185,195,207,.22);transition:border-color .4s}
 
-.lotus{mix-blend-mode:screen;position:absolute;left:50%;top:44%;width:138vw;max-width:900px;translate:-50% calc(-50% + var(--drift,0px));pointer-events:none;opacity:calc(var(--fade,1)*.7);animation:lotus-in 1.8s cubic-bezier(.2,.7,.2,1) both}
-@media (min-width:1024px){.lotus{left:auto;right:-5%;top:48%;width:70%;translate:0 calc(-50% + var(--drift,0px));opacity:calc(var(--fade,1)*.95)}}
+/* Mobile/tablet: the bloom sits in its own space below the copy (no text over petals). Desktop: right side, behind nothing. */
+.lotus{mix-blend-mode:screen;position:relative;order:2;justify-self:center;width:min(112vw,640px);margin-top:1.5rem;translate:0 var(--drift,0px);pointer-events:none;opacity:calc(var(--fade,1)*.95);animation:lotus-in 1.8s cubic-bezier(.2,.7,.2,1) both}
+@media (min-width:1024px){.lotus{position:absolute;order:0;justify-self:auto;margin-top:0;left:auto;right:-5%;top:48%;width:70%;max-width:900px;translate:0 calc(-50% + var(--drift,0px))}}
 .lotus-video{display:block;width:100%;height:auto;aspect-ratio:6/5;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 68%,transparent 99%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 68%,transparent 99%)}
 @keyframes lotus-in{from{scale:.96;filter:blur(8px)}to{scale:1;filter:blur(0)}}
-.hero-copy{position:relative;z-index:10;text-shadow:0 1px 12px rgba(9,10,12,.6)}
+.hero-copy{order:1;position:relative;z-index:10;text-shadow:0 1px 12px rgba(9,10,12,.6)}
 .hero-copy .btn{text-shadow:none}
 
 .arrow{display:inline-block}
