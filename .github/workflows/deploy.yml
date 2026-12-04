@@ -22,6 +22,8 @@ jobs:
         run: |
           REPO="${GITHUB_REPOSITORY#*/}"
           if [[ "$REPO" == *.github.io ]]; then echo "BASE_PATH=" >> $GITHUB_ENV; else echo "BASE_PATH=/$REPO" >> $GITHUB_ENV; fi
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          if [[ "$REPO" == *.github.io ]]; then echo "SITE_URL=https://$REPO" >> $GITHUB_ENV; else echo "SITE_URL=https://$OWNER.github.io/$REPO" >> $GITHUB_ENV; fi
       - run: npm install
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3

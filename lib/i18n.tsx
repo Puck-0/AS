@@ -29,10 +29,18 @@ name:"الاسم",email:"البريد الإلكتروني",msg:"وصف المش
 export const tr=(l:L,k:string)=>X[l][k]??D[l][k]??X.en[k]??D.en[k];
 const C=createContext<{l:L;set:(l:L)=>void}>({l:"en",set:()=>{}});
 export const useL=()=>useContext(C);
-export function Providers({children}:{children:ReactNode}){const[l,set]=useState<L>("en");
-useEffect(()=>{document.documentElement.lang=l;document.body.classList.toggle("ar",l==="ar")},[l]);
+export function Providers({children}:{children:ReactNode}){const[l,setL]=useState<L>("en");
+useEffect(()=>{try{const v=localStorage.getItem("lang");if(v==="en"||v==="fr"||v==="ar")setL(v)}catch{}},[]);
+const set=(v:L)=>{setL(v);try{localStorage.setItem("lang",v)}catch{}};
+useEffect(()=>{const h=document.documentElement;h.lang=l;h.dir=l==="ar"?"rtl":"ltr";document.body.classList.toggle("ar",l==="ar")},[l]);
 return <C.Provider value={{l,set}}><MotionConfig reducedMotion="user">{children}</MotionConfig></C.Provider>}
-// Text-level bidi only: the page itself is never switched to RTL.
-export function T({k,className}:{k:string;className?:string}){const{l}=useL();const ar=l==="ar";
-return <span className={className} dir={ar?"rtl":undefined} style={ar?{unicodeBidi:"isolate",textAlign:"left",display:"block"}:undefined}>{tr(l,k)}</span>}
+export function T({k,className}:{k:string;className?:string}){const{l}=useL();
+return <span className={className}>{tr(l,k)}</span>}
 export const useTx=()=>{const{l}=useL();return (k:string)=>tr(l,k)};
+
+Object.assign(X.en,{phone:"Phone (optional)",sendlive:"Send message",sending:"Sending…",sent:"Thank you. Your message was sent.",failed:"The message could not be sent. Please try again.",privacy:"Privacy",privnote:"Your details are used only to reply to your request.",skip:"Skip to content",
+pv1:"This site has a contact form. What you type in it (name, email, phone and project details) is used only to reply to you.",pv2:"Messages are delivered by email through the Web3Forms service.",pv3:"Your language choice is saved in your browser. This site adds no advertising or tracking cookies.",pv4:"To ask for your message to be deleted, use the contact details on the contact page."});
+Object.assign(X.fr,{phone:"Téléphone (facultatif)",sendlive:"Envoyer le message",sending:"Envoi…",sent:"Merci. Votre message a été envoyé.",failed:"Le message n’a pas pu être envoyé. Veuillez réessayer.",privacy:"Confidentialité",privnote:"Vos informations servent uniquement à répondre à votre demande.",skip:"Aller au contenu",
+pv1:"Ce site propose un formulaire de contact. Ce que vous y saisissez (nom, e-mail, téléphone et détails du projet) sert uniquement à vous répondre.",pv2:"Les messages sont transmis par e-mail via le service Web3Forms.",pv3:"Votre choix de langue est enregistré dans votre navigateur. Ce site n’ajoute aucun cookie publicitaire ou de suivi.",pv4:"Pour demander la suppression de votre message, utilisez les coordonnées de la page contact."});
+Object.assign(X.ar,{phone:"الهاتف (اختياري)",sendlive:"إرسال الرسالة",sending:"جارٍ الإرسال…",sent:"شكرًا لك. تم إرسال رسالتك.",failed:"تعذّر إرسال الرسالة. حاول مرة أخرى.",privacy:"الخصوصية",privnote:"تُستخدم بياناتك للرد على طلبك فقط.",skip:"انتقل إلى المحتوى",
+pv1:"يحتوي هذا الموقع على نموذج تواصل. ما تكتبه فيه (الاسم والبريد والهاتف وتفاصيل المشروع) يُستخدم للرد عليك فقط.",pv2:"تصل الرسائل بالبريد الإلكتروني عبر خدمة Web3Forms.",pv3:"يُحفظ اختيارك للغة في متصفحك. لا يضيف هذا الموقع ملفات تعريف ارتباط للإعلانات أو التتبع.",pv4:"لطلب حذف رسالتك، استخدم وسائل التواصل في صفحة التواصل."});
