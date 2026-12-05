@@ -28,12 +28,11 @@ html,body{max-width:100%;overflow-x:clip}
 .surface{position:relative;overflow:hidden;isolation:isolate}.surface::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px 200px at 18% 0%,rgba(141,170,198,.08),transparent 70%)}
 .surface:hover{border-color:rgba(185,195,207,.22);transition:border-color .4s}
 
-/* Mobile/tablet: the bloom sits in its own space below the copy (no text over petals). Desktop: right side, behind nothing. */
-.lotus{mix-blend-mode:screen;position:relative;order:2;justify-self:center;width:min(112vw,640px);margin-top:1.5rem;translate:0 var(--drift,0px);pointer-events:none;opacity:calc(var(--fade,1)*.95);animation:lotus-in 1.8s cubic-bezier(.2,.7,.2,1) both}
-@media (min-width:1024px){.lotus{position:absolute;order:0;justify-self:auto;margin-top:0;left:auto;right:-5%;top:48%;width:70%;max-width:900px;translate:0 calc(-50% + var(--drift,0px))}}
+.lotus{mix-blend-mode:screen;position:absolute;left:50%;top:44%;width:138vw;max-width:900px;translate:-50% calc(-50% + var(--drift,0px));pointer-events:none;opacity:calc(var(--fade,1)*.7);animation:lotus-in 1.8s cubic-bezier(.2,.7,.2,1) both}
+@media (min-width:1024px){.lotus{left:auto;right:-5%;top:48%;width:70%;translate:0 calc(-50% + var(--drift,0px));opacity:calc(var(--fade,1)*.95)}}
 .lotus-video{display:block;width:100%;height:auto;aspect-ratio:6/5;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 68%,transparent 99%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 68%,transparent 99%)}
 @keyframes lotus-in{from{scale:.96;filter:blur(8px)}to{scale:1;filter:blur(0)}}
-.hero-copy{order:1;position:relative;z-index:10;text-shadow:0 1px 12px rgba(9,10,12,.6)}
+.hero-copy{position:relative;z-index:10;text-shadow:0 1px 12px rgba(9,10,12,.6)}
 .hero-copy .btn{text-shadow:none}
 
 .arrow{display:inline-block}
@@ -67,3 +66,17 @@ html,body{max-width:100%;overflow-x:clip}
 
 /* Page content paints above the top tiles without isolating <main>, so the lotus can blend with the real page background. */
 main>*:not(.zl){position:relative}
+
+/* Digital Bloom: the flower sits half off the right edge and rotates slowly (Web Animations API); colour is only revealed near the pointer / touch. */
+.bloom{--D:min(124vw,860px)}
+.rose{position:absolute;z-index:1;width:var(--D);height:var(--D);right:calc(var(--D)*.0485 - var(--D)/2);top:50%;translate:0 -50%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.rp{cursor:pointer;transform-box:view-box;transform-origin:0 0;transition:transform .5s cubic-bezier(.2,.7,.2,1);outline:none}
+.rp polygon{transition:fill .35s cubic-bezier(.2,.7,.2,1)}
+.rp.on{transform:translate(var(--dx),var(--dy)) scale(1.06)}
+.rp.sel{transform:translate(calc(var(--dx)*.6),calc(var(--dy)*.6)) scale(1.03)}
+.rp:focus-visible .main{stroke:#fff;stroke-width:2}
+.bloom.off .gem{animation-play-state:paused}
+.gem{position:absolute;top:0;display:block;background-color:#B9C3CF;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);opacity:0;animation:gem-fall var(--du) linear var(--de) infinite;transition:background-color .9s ease}
+.gem::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 50%,rgba(255,255,255,.3) 50%)}
+.gem.tint{background-color:var(--bt)}
+@keyframes gem-fall{0%{transform:translate3d(0,-24px,0) rotate(0);opacity:0}8%{opacity:.8}50%{opacity:.5}92%{opacity:.8}100%{transform:translate3d(var(--x),calc(var(--H,700px) + 24px),0) rotate(var(--r));opacity:0}}

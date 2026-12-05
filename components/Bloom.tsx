@@ -1,70 +1,61 @@
 "use client";
-import {useEffect,useRef,useState,type CSSProperties,type KeyboardEvent} from "react";
+import {useCallback,useEffect,useRef,useState,type CSSProperties,type KeyboardEvent} from "react";
 import Link from "next/link";import {motion} from "motion/react";
-import {T,useTx} from "@/lib/i18n";import {P,K} from "@/lib/data";import {BLOOM,NEUTRAL,KEY} from "@/lib/bloom";import {EASE,DUR} from "@/lib/motion";
-// ---- geometry: 8-fold rosette on a -200..200 viewBox, centre at 0,0, petal 0 points up. All numbers are deterministic (SSR-safe).
-const f=(n:number)=>Math.round(n*100)/100;
-const pt=(r:number,d:number):[number,number]=>{const a=(d-90)*Math.PI/180;return[r*Math.cos(a),r*Math.sin(a)]};
-const q=(r:number,d:number)=>pt(r,d).map(f).join(",");
-const G=Array.from({length:8},(_,k)=>{const d=k*45,e=d+22.5;
-const [x1,y1]=pt(34,d-21),[x2,y2]=pt(192,d-21),[x3,y3]=pt(192,d+21),[x4,y4]=pt(34,d+21),[dx,dy]=pt(8,d);
-return{
- L:[q(44,d-10),q(92,d-18),q(172,d),q(44,d)].join(" "),
- R:[q(44,d),q(172,d),q(92,d+18),q(44,d+10)].join(" "),
- edge:[q(44,d-10),q(92,d-18),q(172,d),q(92,d+18),q(44,d+10)].join(" "),
- inlay:[q(68,d-5),q(102,d-8.5),q(148,d),q(102,d+8.5),q(68,d+5)].join(" "),
- kite:[q(66,e),q(106,e-4),q(140,e),q(106,e+4)].join(" "),
- hit:`M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}A192 192 0 0 1 ${f(x3)} ${f(y3)}L${f(x4)} ${f(y4)}A34 34 0 0 0 ${f(x1)} ${f(y1)}Z`,
- dx:f(dx)+"px",dy:f(dy)+"px"}});
-const RING=Array.from({length:32},(_,i)=>q(i%2?178:191,i*11.25)).join(" ");
-// ---- crystals: deterministic positions around the flower, a few adopt the active tint.
-const CR=Array.from({length:28},(_,i)=>{const a=i*2.399963,r=.56+.44*((i*.618)%1);
-return{l:f(50+r*52*Math.cos(a)),t:f(50+r*52*Math.sin(a)),s:f(3+(i%4)*1.3),du:16+(i*7)%14,de:-((i*3)%20),dx:((i*37)%41)-20,dy:14+(i*13)%30,tint:i%4===0}});
+import {T,useTx} from "@/lib/i18n";import {P,K} from "@/lib/data";import {BLOOM,NEUTRAL,KEY} from "@/lib/bloom";import {PLATE,PET,BASE} from "@/lib/bloomGeo";import {EASE,DUR} from "@/lib/motion";
+const hx=(h:string)=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a:string,b:string,t:number)=>{const x=hx(a),y=hx(b);return"#"+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")).join("")};
+const WT:Record<string,number>={main:1,off:.6,out:.8};
+// Falling gems: deterministic (SSR-safe). Most take the colour of the shard being explored, the rest stay silver.
+const GEMS=Array.from({length:34},(_,i)=>({l:Math.round(((i*37.7)%100)*10)/10,s:3+(i%4)*1.4,du:18+(i*7)%16,de:-((i*5)%26),x:((i*29)%61)-30,r:(i*47)%360,tint:i%3!==0}));
 export default function Bloom(){
 const t=useTx();
-const [hover,setHover]=useState<number|null>(null),[sel,setSel]=useState<number|null>(null),[eng,setEng]=useState(false),[off,setOff]=useState(false);
-const timer=useRef<ReturnType<typeof setTimeout>|undefined>(undefined),root=useRef<HTMLDivElement>(null),refs=useRef<(SVGGElement|null)[]>([]);
-const active=hover??sel,S=active!==null?BLOOM[active]:null;
-const rel=S?.cat?P.find(p=>p.cat===S.cat):undefined;
-useEffect(()=>{const e=root.current;if(!e)return;const io=new IntersectionObserver(([x])=>setOff(!x.isIntersecting));io.observe(e);return()=>io.disconnect()},[]);
-useEffect(()=>()=>clearTimeout(timer.current),[]);
-const n=BLOOM.length;
-function key(e:KeyboardEvent,i:number){
- if(e.key==="Enter"||e.key===" "){e.preventDefault();setSel(s=>s===i?null:i);return}
+const [sel,setSel]=useState<number|null>(null),[hov,setHov]=useState<number|null>(null),[acc,setAcc]=useState<number|null>(null),[off,setOff]=useState(false);
+const root=useRef<HTMLDivElement>(null),svg=useRef<SVGSVGElement>(null),gems=useRef<HTMLDivElement>(null),gs=useRef<(SVGGElement|null)[]>([]);
+const anim=useRef<Animation|null>(null),raf=useRef(0),reduce=useRef(false);
+const st=useRef({over:false,pt:null as number[]|null,selPt:null as number[]|null,sel:null as number|null,hov:null as number|null,off:false});
+const hold=useCallback(()=>{const a=anim.current,s=st.current;if(!a||reduce.current)return;(s.over||s.sel!==null||s.off)?a.pause():a.play()},[]);
+const paint=useCallback(()=>{raf.current=0;const s=st.current,sv=svg.current;if(!sv)return;
+ const at=s.over&&s.pt?s.pt:s.selPt,sg=sv.getBoundingClientRect().width*.155;let near=-1,nd=1e9;
+ gs.current.forEach((g,k)=>{if(!g)return;const m=g.querySelector(".main");if(!m)return;const r=m.getBoundingClientRect();let l=0;
+  if(at){const d=Math.hypot(r.x+r.width/2-at[0],r.y+r.height/2-at[1]);l=Math.exp(-(d/sg)*(d/sg));if(d<nd){nd=d;near=k}}
+  if(s.hov===k||s.sel===k)l=1;const c=BLOOM[k%8].c;
+  g.querySelectorAll("polygon").forEach(p=>{const b=p.getAttribute("data-b")||BASE.a,w=WT[p.getAttribute("class")||"main"];p.setAttribute("fill",l<.02?b:mix(b,c,Math.min(.92,.92*l*w)))})});
+ setAcc(s.over&&s.pt&&near>=0?near%8:s.sel!==null?s.sel%8:null);hold()},[hold]);
+const go=useCallback(()=>{if(!raf.current)raf.current=requestAnimationFrame(paint)},[paint]);
+useEffect(()=>{const sv=svg.current;if(!sv)return;reduce.current=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ const a=sv.animate([{rotate:"0deg"},{rotate:"360deg"}],{duration:90000,iterations:Infinity,easing:"linear"});anim.current=a;if(reduce.current)a.pause();
+ const io=new IntersectionObserver(([x])=>{st.current.off=!x.isIntersecting;setOff(!x.isIntersecting);hold()});if(root.current)io.observe(root.current);
+ const ro=new ResizeObserver(()=>{if(gems.current)gems.current.style.setProperty("--H",gems.current.clientHeight+"px")});if(gems.current)ro.observe(gems.current);
+ return()=>{a.cancel();io.disconnect();ro.disconnect();cancelAnimationFrame(raf.current)}},[hold]);
+function pick(k:number|null,at:number[]|null){st.current.sel=k;st.current.selPt=k===null?null:at;setSel(k);go()}
+function key(e:KeyboardEvent,k:number){
+ const ctr=()=>{const r=gs.current[k]?.querySelector(".main")?.getBoundingClientRect();return r?[r.x+r.width/2,r.y+r.height/2]:null};
+ if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(sel===k?null:k,ctr());return}
  const step=e.key==="ArrowRight"||e.key==="ArrowDown"?1:e.key==="ArrowLeft"||e.key==="ArrowUp"?-1:0;if(!step)return;
- e.preventDefault();const j=(i+step+n)%n;setSel(j);refs.current[j]?.focus()}
-function go(){try{if(sel!==null)sessionStorage.setItem(KEY,String(BLOOM[sel].n));else sessionStorage.removeItem(KEY)}catch{}}
-const paused=eng||sel!==null;
-const heading=S?<T k={"s"+S.n}/>:<T k="ct"/>,body=S?<T k={"d"+S.n}/>:<T k="bh"/>;
-return <div ref={root} className={`bloom relative grid gap-x-12 gap-y-10 lg:grid-cols-[6fr_5fr] lg:grid-rows-[auto_auto] ${off?"off":""}`}>
-<div className="lg:col-start-1 lg:row-start-1 lg:self-end"><p className="eyebrow mb-8"><T k="cta2"/></p>
-<h2 className="display min-h-[2.1em] text-[clamp(40px,6.6vw,108px)] lg:min-h-[3em]"><motion.span key={active??"d"} className="block" initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} transition={{duration:DUR.fast,ease:EASE}}>{heading}</motion.span></h2></div>
-<div className="relative mx-auto aspect-square w-[min(86vw,540px)] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:w-full lg:max-w-[560px]" onPointerEnter={e=>{if(e.pointerType==="mouse")setEng(true)}} onPointerLeave={e=>{if(e.pointerType==="mouse")setEng(false)}}>
-<div aria-hidden className="pointer-events-none absolute -inset-[12%]" style={{"--bt":S?S.t:NEUTRAL} as CSSProperties}>{CR.map((c,i)=><i key={i} className={`bc ${c.tint?"tint":""}`} style={{left:c.l+"%",top:c.t+"%",width:c.s,height:c.s,"--du":c.du+"s","--de":c.de+"s","--x":c.dx+"px","--y":c.dy+"px"} as CSSProperties}/>)}</div>
-<svg viewBox="-200 -200 400 400" role="radiogroup" aria-label={t("pt")} className={`bloom-spin relative h-full w-full touch-manipulation ${paused?"paused":""}`}>
-<defs>
-<linearGradient id="bl-l" gradientUnits="userSpaceOnUse" x1="-170" y1="-170" x2="170" y2="170"><stop offset="0" stopColor="#F1F3F6"/><stop offset=".3" stopColor="#A7AEB9"/><stop offset=".65" stopColor="#5B626D"/><stop offset="1" stopColor="#2E333A"/></linearGradient>
-<linearGradient id="bl-r" gradientUnits="userSpaceOnUse" x1="-170" y1="-170" x2="170" y2="170"><stop offset="0" stopColor="#7C838E"/><stop offset=".5" stopColor="#3A3F47"/><stop offset="1" stopColor="#1C1F25"/></linearGradient>
-<radialGradient id="bl-c" cx=".35" cy=".3" r=".8"><stop offset="0" stopColor="#DDE1E7"/><stop offset=".55" stopColor="#7B828D"/><stop offset="1" stopColor="#23272D"/></radialGradient>
-</defs>
-<polygon points={RING} fill="none" stroke="rgba(185,195,207,.22)" strokeWidth=".8" aria-hidden/>
-{G.map((g,k)=><polygon key={"k"+k} points={g.kite} fill="#0D0F13" stroke="rgba(185,195,207,.12)" strokeWidth=".6" aria-hidden/>)}
-{G.map((g,k)=>{const sv=BLOOM[k];
- if(!sv)return <g key={k} aria-hidden><polygon points={g.L} fill="url(#bl-l)" opacity=".5"/><polygon points={g.R} fill="url(#bl-r)" opacity=".5"/><polygon points={g.edge} className="bp-edge"/></g>;
- const on=hover===k||(hover===null&&sel===k),isSel=sel===k;
- return <g key={k} ref={el=>{refs.current[k]=el}} role="radio" aria-checked={isSel} aria-label={t("s"+sv.n)} tabIndex={(sel??0)===k?0:-1}
-  className={`bp-petal ${on?"on":""} ${isSel?"sel":""}`} style={{"--pc":sv.c,"--pt":sv.t,"--dx":g.dx,"--dy":g.dy} as CSSProperties}
-  onPointerEnter={e=>{if(e.pointerType!=="mouse")return;clearTimeout(timer.current);timer.current=setTimeout(()=>setHover(k),70)}}
-  onPointerLeave={()=>{clearTimeout(timer.current);setHover(null)}}
-  onClick={()=>setSel(s=>s===k?null:k)} onKeyDown={e=>key(e,k)}>
-  <polygon points={g.L} fill="url(#bl-l)"/><polygon points={g.R} fill="url(#bl-r)"/>
-  <polygon points={g.inlay} className="bp-inlay"/><polygon points={g.edge} className="bp-edge"/>
-  <path d={g.hit} fill="transparent"/></g>})}
-<g aria-hidden><circle r="36" fill="url(#bl-c)" stroke="rgba(185,195,207,.35)" strokeWidth=".8"/>
-<rect x="-15" y="-15" width="30" height="30" fill="none" stroke="rgba(9,10,12,.55)" strokeWidth="1.1"/><rect x="-15" y="-15" width="30" height="30" fill="none" stroke="rgba(9,10,12,.55)" strokeWidth="1.1" transform="rotate(45)"/></g>
-</svg></div>
-<div className="lg:col-start-1 lg:row-start-2 lg:self-start"><p className="lead min-h-[5.2em] text-muted" aria-hidden={!S}>{body}</p>
-<p className="sr-only" aria-live="polite">{sel!==null?t("s"+BLOOM[sel].n):""}</p>
-{rel&&<Link href={`/projects/${rel.slug}`} className="mt-6 inline-flex items-baseline gap-3 text-sm text-ti"><span className="eyebrow !text-[10px]"><T k="projects"/></span><T k={K(rel)+"_name"}/><span className="arrow" aria-hidden>→</span></Link>}
-<div><Link href="/contact" onClick={go} className="btn mt-10"><T k="start"/></Link></div></div>
+ e.preventDefault();const j=(k+step+16)%16;gs.current[j]?.focus();
+ const r=gs.current[j]?.querySelector(".main")?.getBoundingClientRect();pick(j,r?[r.x+r.width/2,r.y+r.height/2]:null)}
+const S=sel!==null?BLOOM[sel%8]:null,rel=S?.cat?P.find(p=>p.cat===S.cat):undefined;
+function start(){try{if(S&&S.n>0)sessionStorage.setItem(KEY,String(S.n));else sessionStorage.removeItem(KEY)}catch{}}
+return <div ref={root} className={`bloom relative ${off?"off":""}`}>
+<div ref={gems} aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden" style={{"--bt":acc!==null?BLOOM[acc].t:NEUTRAL} as CSSProperties}>
+{GEMS.map((g,i)=><i key={i} className={`gem ${g.tint?"tint":""}`} style={{left:g.l+"%",width:g.s,height:g.s,"--du":g.du+"s","--de":g.de+"s","--x":g.x+"px","--r":g.r+"deg"} as CSSProperties}/>)}</div>
+<svg ref={svg} viewBox="-340 -340 680 680" role="radiogroup" aria-label={t("pt")} className="rose">
+<polygon points={PLATE} fill={BASE.c} aria-hidden/>
+{PET.map((p,k)=><g key={k} ref={el=>{gs.current[k]=el}} role="radio" aria-checked={sel===k} aria-label={BLOOM[k%8].n?t("s"+BLOOM[k%8].n):t("projects")} tabIndex={(sel??0)===k?0:-1}
+ className={`rp ${hov===k?"on":""} ${sel===k?"sel":""}`} style={{"--dx":p.dx,"--dy":p.dy} as CSSProperties}
+ onPointerEnter={e=>{if(e.pointerType==="mouse"){st.current.hov=k;setHov(k);go()}}}
+ onPointerLeave={e=>{if(e.pointerType==="mouse"){st.current.hov=null;setHov(null);go()}}}
+ onClick={e=>pick(sel===k?null:k,[e.clientX,e.clientY])} onKeyDown={e=>key(e,k)}>
+ <polygon className="main" points={p.main} fill={p.fm} data-b={p.fm}/><polygon className="off" points={p.off} fill={BASE.k} data-b={BASE.k}/><polygon className="out" points={p.out} fill={BASE.s} data-b={BASE.s}/>
+ <path d={p.hit} fill="transparent"/></g>)}
+</svg>
+<div className="pointer-events-none relative z-[2] mx-auto flex max-w-[1280px] flex-col justify-center px-5 py-4 md:px-10" style={{minHeight:"calc(var(--D)*.8)"}}>
+<div className="lg:max-w-[52%]">
+<p className="eyebrow mb-8"><T k="cta2"/></p>
+<h2 className="display min-h-[2.1em] text-[clamp(40px,6.6vw,108px)] lg:min-h-[2.2em]"><motion.span key={sel??"d"} className="block" initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} transition={{duration:DUR.fast,ease:EASE}}>{S?(S.n?<T k={"s"+S.n}/>:<T k="projects"/>):<T k="ct"/>}</motion.span></h2>
+<p className="lead mt-6 min-h-[5.2em] text-muted">{S?(S.n?<T k={"d"+S.n}/>:<T k="bd8"/>):<T k="bh"/>}</p>
+<p className="sr-only" aria-live="polite">{S?(S.n?t("s"+S.n):t("projects")):""}</p>
+{rel&&<Link href={`/projects/${rel.slug}`} className="pointer-events-auto mt-4 inline-flex items-baseline gap-3 text-sm text-ti"><span className="eyebrow !text-[10px]"><T k="projects"/></span><T k={K(rel)+"_name"}/><span className="arrow" aria-hidden>→</span></Link>}
+{S&&!S.n&&<Link href="/projects" className="pointer-events-auto mt-4 inline-flex items-baseline gap-3 text-sm text-ti"><T k="projects"/><span className="arrow" aria-hidden>→</span></Link>}
+<div><Link href="/contact" onClick={start} className="btn pointer-events-auto mt-8"><T k="start"/></Link></div></div></div>
 </div>}
