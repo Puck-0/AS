@@ -40,7 +40,7 @@ const box=useRef<HTMLDivElement>(null),fg=useRef<HTMLCanvasElement>(null),c0=use
 const api=useRef<Api|null>(null);
 useEffect(()=>{
  const bx=box.current,fgc=fg.current,a=c0.current,b=c1.current,c=c2.current;if(!bx||!fgc||!a||!b||!c)return;
- const cvs=[a,b,c],ctxs=cvs.map(v=>v.getContext("2d")),reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ const fogCv:HTMLCanvasElement=fgc,cvs=[a,b,c],ctxs=cvs.map(v=>v.getContext("2d")),reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
  if(ctxs.some(x=>!x))return;const CX=ctxs as CanvasRenderingContext2D[];
  const rnd=(lo:number,hi:number)=>lo+Math.random()*(hi-lo);
  const hx=(h:string)=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -93,7 +93,7 @@ useEffect(()=>{
  }catch{fgl=null}
  function fogResize(){ // half resolution: fog is soft, so it stays cheap on phones
   if(!fgl)return;const sc=Math.min(devicePixelRatio||1,2)*.5;
-  fgc.width=Math.max(2,Math.round(W*sc));fgc.height=Math.max(2,Math.round(H*sc));fgl.viewport(0,0,fgc.width,fgc.height);fgl.uniform2f(FU.u_res,fgc.width,fgc.height)}
+  fogCv.width=Math.max(2,Math.round(W*sc));fogCv.height=Math.max(2,Math.round(H*sc));fgl.viewport(0,0,fogCv.width,fogCv.height);fgl.uniform2f(FU.u_res,fogCv.width,fogCv.height)}
  function setLight(){
   lightAmtTgt=tint?1:.4;if(reduce)lightAmt=lightAmtTgt;
   lightTgt=tint?lift(hx(tint)).map(v=>v/255):[...DEF_LIGHT];if(reduce)lightCol=[...lightTgt]}
