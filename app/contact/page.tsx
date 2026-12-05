@@ -1,7 +1,9 @@
 "use client";
-import {useState} from "react";import {T,useTx} from "@/lib/i18n";import Link from "next/link";import Contacts from "@/components/Contacts";import {SITE} from "@/lib/config";
+import {useEffect,useState} from "react";import {T,useTx} from "@/lib/i18n";import Link from "next/link";import Contacts from "@/components/Contacts";import {SITE} from "@/lib/config";
 export default function Contact(){const t=useTx(),[e,setE]=useState<Record<string,boolean>>({}),[st,setSt]=useState<"idle"|"sending"|"sent"|"failed"|"preview">("idle");
 const live=!!SITE.web3formsKey;
+// Digital Bloom hands over the chosen service once; apply it to the existing project-type select.
+useEffect(()=>{try{const v=sessionStorage.getItem("bloom:svc"),el=document.getElementById("pt") as HTMLSelectElement|null;if(v&&el){el.selectedIndex=Math.max(0,Math.min(el.options.length-1,Number(v)-1));sessionStorage.removeItem("bloom:svc")}}catch{}},[]);
 async function send(form:HTMLFormElement,d:FormData){if(!live){setSt("preview");return}
 setSt("sending");d.append("access_key",SITE.web3formsKey);d.append("subject","New project enquiry");
 try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{Accept:"application/json"},body:d});const j=await r.json();if(!r.ok||!j.success)throw new Error();form.reset();setSt("sent")}catch{setSt("failed")}}

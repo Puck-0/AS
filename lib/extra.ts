@@ -100,3 +100,7 @@ req_calculator_f5:"دفاتر محاسبة المكتب للإيرادات وا�
 req_calculator_f6:"مبيعات الطوابع مع المخزون في بداية اليوم وتفصيل حسب الفئة وتقرير نهاية اليوم.",
 req_calculator_f7:"تصدير إلى Excel وCSV وطباعة تقارير PDF، مع نسخ احتياطي وسلة محذوفات بتراجع وكشف التكرار. وتسجيل دخول اختياري يزامن المستندات بين الأجهزة.",
 req_calculator_status:"منشور كتطبيق ويب من صفحة واحدة."});
+
+Object.assign(X.en,{bh:"Choose what you need. Touch a petal."});
+Object.assign(X.fr,{bh:"Choisissez votre besoin. Touchez un pétale."});
+Object.assign(X.ar,{bh:"اختر ما تحتاجه. المس إحدى البتلات."});
