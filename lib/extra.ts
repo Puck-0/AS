@@ -1,29 +1,29 @@
 import type {L} from "./i18n";
 export const X:Record<L,Record<string,string>>={
 en:{ah:"Approach",ap:"Start with the problem. Remove what does not help. Build what remains well.",p1:"Clarity",pd1:"Every screen answers one question, and nothing competes with it.",p2:"Precision",pd2:"Spacing, timing and type are decided, never left to defaults.",p3:"Ownership",pd3:"One person is accountable for the design, the code and the result.",
-rec:"You receive",rc:"A clear plan, working software and honest support.",ov:"Overview",ch:"Challenge",so:"Solution",ft:"Features",gal:"Gallery",tc:"Technologies",rel:"Related projects",nolive:"No live URL yet.",dp:"Placeholder text describing the goal, the approach and the outcome. Replace with real project content.",
+rec:"You receive",rc:"A clear plan, working software and honest support.",ov:"Overview",ch:"Challenge",so:"Solution",ft:"Features",gal:"Gallery",tc:"Technologies",rel:"Related projects",nolive:"No live URL yet.",
 pc:"Preferred contact",pt:"Project type",bd:"Budget range",tl:"Timeline",ex:"Additional requirements",t1:"As soon as possible",t2:"Within 1–3 months",t3:"Flexible",cm:"Client name · Project type",links:"Direct",soon:"to be added",view:"View project",all:"All"},
 fr:{ah:"Approche",ap:"Partir du problème. Retirer ce qui n’aide pas. Bien construire le reste.",p1:"Clarté",pd1:"Chaque écran répond à une question, sans rien qui lui fasse concurrence.",p2:"Précision",pd2:"Espacements, rythme et typographie sont décidés, jamais laissés par défaut.",p3:"Responsabilité",pd3:"Une seule personne répond du design, du code et du résultat.",
-rec:"Vous recevez",rc:"Un plan clair, un logiciel fonctionnel et un suivi honnête.",ov:"Aperçu",ch:"Défi",so:"Solution",ft:"Fonctionnalités",gal:"Galerie",tc:"Technologies",rel:"Projets liés",nolive:"Pas encore d’URL en ligne.",dp:"Texte fictif décrivant l’objectif, la démarche et le résultat. À remplacer par le contenu réel du projet.",
+rec:"Vous recevez",rc:"Un plan clair, un logiciel fonctionnel et un suivi honnête.",ov:"Aperçu",ch:"Défi",so:"Solution",ft:"Fonctionnalités",gal:"Galerie",tc:"Technologies",rel:"Projets liés",nolive:"Pas encore d’URL en ligne.",
 pc:"Contact préféré",pt:"Type de projet",bd:"Budget",tl:"Délai",ex:"Exigences supplémentaires",t1:"Dès que possible",t2:"Sous 1 à 3 mois",t3:"Flexible",cm:"Nom du client · Type de projet",links:"Direct",soon:"à ajouter",view:"Voir le projet",all:"Tous"},
 ar:{ah:"المنهج",ap:"ابدأ من المشكلة. احذف ما لا يفيد. وابنِ ما تبقّى جيدًا.",p1:"الوضوح",pd1:"كل شاشة تجيب عن سؤال واحد، ولا شيء ينافسه.",p2:"الدقة",pd2:"المسافات والتوقيت والخط تُقرَّر عن قصد ولا تُترك للافتراض.",p3:"المسؤولية",pd3:"شخص واحد مسؤول عن التصميم والكود والنتيجة.",
-rec:"ما تحصل عليه",rc:"خطة واضحة وبرمجيات تعمل ودعم صادق.",ov:"نظرة عامة",ch:"التحدي",so:"الحل",ft:"الميزات",gal:"المعرض",tc:"التقنيات",rel:"مشاريع ذات صلة",nolive:"لا يوجد رابط مباشر بعد.",dp:"نص تجريبي يصف الهدف والمنهج والنتيجة. يُستبدل بمحتوى المشروع الحقيقي.",
+rec:"ما تحصل عليه",rc:"خطة واضحة وبرمجيات تعمل ودعم صادق.",ov:"نظرة عامة",ch:"التحدي",so:"الحل",ft:"الميزات",gal:"المعرض",tc:"التقنيات",rel:"مشاريع ذات صلة",nolive:"لا يوجد رابط مباشر بعد.",
 pc:"وسيلة التواصل المفضلة",pt:"نوع المشروع",bd:"الميزانية",tl:"المدة",ex:"متطلبات إضافية",t1:"في أقرب وقت",t2:"خلال 1 إلى 3 أشهر",t3:"مرنة",cm:"اسم العميل · نوع المشروع",links:"مباشر",soon:"سيُضاف",view:"عرض المشروع",all:"الكل"}};
 Object.assign(X.en,{meta1:"Independent digital studio",meta2:"Websites · Apps · AI",q1:"Quiet interfaces.",q2:"Careful engineering.",
 prh:"Process",pr1:"Listen",prd1:"Start with your goals, constraints and audience.",pr2:"Shape",prd2:"Structure, visual direction and a clear plan.",pr3:"Build",prd3:"Careful engineering, reviewed along the way.",pr4:"Refine",prd4:"Testing, polishing and support after launch.",
 cbh:"Working together",cb:"Direct communication with the person doing the work. Scope and timeline are agreed before starting.",skh:"Technical interests",
 empty:"No projects in this category yet.",okt:"Preview only: your message was not sent.",errt:"Please fix the highlighted fields.",
-fdesc:"Independent digital studio for websites, applications and AI integrations.",sig:"Designed and built by hand.",fn:"Navigate",fc:"Contact",cta2:"Have an idea? Let’s shape it.",pih:"Selected experiments and demo work. Every entry is demonstration content until real projects are added."});
+fdesc:"Independent digital studio for websites, applications and AI integrations.",sig:"Designed and built by hand.",fn:"Navigate",fc:"Contact",cta2:"Have an idea? Let’s shape it."});
 Object.assign(X.fr,{meta1:"Studio numérique indépendant",meta2:"Sites · Apps · IA",q1:"Des interfaces discrètes.",q2:"Une ingénierie soignée.",
 prh:"Méthode",pr1:"Écouter",prd1:"Partir de vos objectifs, contraintes et publics.",pr2:"Façonner",prd2:"Structure, direction visuelle et plan clair.",pr3:"Construire",prd3:"Une ingénierie soignée, revue en cours de route.",pr4:"Affiner",prd4:"Tests, finitions et suivi après le lancement.",
 cbh:"Collaborer",cb:"Un échange direct avec la personne qui réalise le travail. Périmètre et délais sont convenus avant de commencer.",skh:"Intérêts techniques",
 empty:"Aucun projet dans cette catégorie pour le moment.",okt:"Aperçu seulement : votre message n’a pas été envoyé.",errt:"Veuillez corriger les champs signalés.",
-fdesc:"Studio numérique indépendant : sites web, applications et intégrations d’IA.",sig:"Conçu et réalisé à la main.",fn:"Navigation",fc:"Contact",cta2:"Une idée ? Façonnons-la.",pih:"Expériences et travaux de démonstration. Chaque entrée est du contenu de démonstration jusqu’à l’ajout de vrais projets."});
+fdesc:"Studio numérique indépendant : sites web, applications et intégrations d’IA.",sig:"Conçu et réalisé à la main.",fn:"Navigation",fc:"Contact",cta2:"Une idée ? Façonnons-la."});
 Object.assign(X.ar,{meta1:"استوديو رقمي مستقل",meta2:"مواقع · تطبيقات · ذكاء اصطناعي",q1:"واجهات هادئة.",q2:"هندسة متقنة.",
 prh:"المنهجية",pr1:"الإصغاء",prd1:"البدء من أهدافك وقيودك وجمهورك.",pr2:"التشكيل",prd2:"بنية واتجاه بصري وخطة واضحة.",pr3:"البناء",prd3:"هندسة متقنة تُراجَع أثناء العمل.",pr4:"الصقل",prd4:"اختبار وتحسين ودعم بعد الإطلاق.",
 cbh:"العمل معًا",cb:"تواصل مباشر مع من ينفّذ العمل. يُتَّفق على النطاق والمدة قبل البدء.",skh:"اهتمامات تقنية",
 empty:"لا توجد مشاريع في هذه الفئة بعد.",okt:"معاينة فقط: لم تُرسل رسالتك.",errt:"يرجى تصحيح الحقول المحددة.",
-fdesc:"استوديو رقمي مستقل للمواقع والتطبيقات ودمج الذكاء الاصطناعي.",sig:"صُمِّم وبُني يدويًا.",fn:"التنقل",fc:"تواصل",cta2:"لديك فكرة؟ لنشكّلها معًا.",pih:"تجارب وأعمال تجريبية. كل ما يلي محتوى تجريبي إلى أن تُضاف مشاريع حقيقية."});
+fdesc:"استوديو رقمي مستقل للمواقع والتطبيقات ودمج الذكاء الاصطناعي.",sig:"صُمِّم وبُني يدويًا.",fn:"التنقل",fc:"تواصل",cta2:"لديك فكرة؟ لنشكّلها معًا."});
 Object.assign(X.en,{c_websites:"Websites",c_webapps:"Web apps",c_mobile:"Mobile apps",c_desktop:"Desktop apps",c_tools:"Digital tools",c_experiments:"Experiments",pih:"Work I have designed and built.",
 margins_tag:"A quieter way to read.",margins_badge:"Android app · PWA",
 margins_ov:"Margins is an open-source, completely free reader for EPUB and PDF books, with no ads. It is local-first: it works offline with no account, and books stay on the device. An optional Google account with Supabase is being built to publish books to a library and visit other people’s libraries by @handle.",
@@ -107,3 +107,7 @@ Object.assign(X.ar,{bh:"اختر ما تحتاجه. المس إحدى البتل
 Object.assign(X.en,{bd8:"See what has been built so far."});
 Object.assign(X.fr,{bd8:"Découvrez ce qui a déjà été réalisé."});
 Object.assign(X.ar,{bd8:"تعرّف على ما أُنجز حتى الآن."});
+// Ready-made email: subject and opening line the visitor sees when they tap Email (they can edit before sending).
+Object.assign(X.en,{mailsub:"New project",mailbody:"Hello AbdElSalame,\n\nI would like you to build me "});
+Object.assign(X.fr,{mailsub:"Nouveau projet",mailbody:"Bonjour AbdElSalame,\n\nJ’aimerais que vous me réalisiez "});
+Object.assign(X.ar,{mailsub:"مشروع جديد",mailbody:"مرحبًا عبد السلام،\n\nأريد منك أن تصنع لي "});
