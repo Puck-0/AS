@@ -11,5 +11,5 @@ const io=new IntersectionObserver(([x])=>{seen=x.isIntersecting;if(seen)play();e
 const scroll=()=>{const k=Math.min(scrollY/(innerHeight*.9),1);e.style.setProperty("--fade",String(1-k*.75));e.style.setProperty("--drift",`${k*60}px`)};
 addEventListener("scroll",scroll,{passive:true});addEventListener("touchstart",play,{passive:true,once:true});scroll();play();
 return()=>{io.disconnect();removeEventListener("scroll",scroll);removeEventListener("touchstart",play)}},[]);
-return <div ref={box} className="lotus" aria-hidden><video ref={vid} className="lotus-video" muted loop playsInline preload="auto" poster={`${b}/lotus-poster.webp`} disablePictureInPicture tabIndex={-1}>
-<source src={`${b}/lotus.mp4`} type="video/mp4"/></video></div>}
+return <div ref={box} className="lotus" aria-hidden><video ref={vid} className="lotus-video" muted loop playsInline preload="auto" poster={`${b}/lotus-poster-v2.webp`} disablePictureInPicture tabIndex={-1}>
+<source src={`${b}/lotus-v2.mp4`} type="video/mp4"/></video></div>}
