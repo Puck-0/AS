@@ -28,8 +28,13 @@ html,body{max-width:100%;overflow-x:clip}
 .surface{position:relative;overflow:hidden;isolation:isolate}.surface::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px 200px at 18% 0%,rgba(141,170,198,.08),transparent 70%)}
 .surface:hover{border-color:rgba(185,195,207,.22);transition:border-color .4s}
 
-.lotus{mix-blend-mode:screen;position:absolute;left:50%;top:44%;width:138vw;max-width:900px;translate:-50% calc(-50% + var(--drift,0px));pointer-events:none;opacity:calc(var(--fade,1)*.7);animation:lotus-in 1.8s cubic-bezier(.2,.7,.2,1) both}
-@media (min-width:1024px){.lotus{left:auto;right:-5%;top:48%;width:70%;translate:0 calc(-50% + var(--drift,0px));opacity:calc(var(--fade,1)*.95)}}
+/* The flower is screen-blended (its black video background disappears), but screen also lets anything lighter behind it show through.
+   An opaque plate in the page colour sits between the zellij and the flower, so the tiles stay behind the petals instead of printing on them. */
+.lotus-wrap{position:absolute;inset:0;pointer-events:none}
+.lotus,.lotus-plate{position:absolute;left:50%;top:44%;width:138vw;max-width:900px;translate:-50% calc(-50% + var(--drift,0px));pointer-events:none;animation:lotus-in 1.8s cubic-bezier(.2,.7,.2,1) both}
+.lotus{mix-blend-mode:screen;opacity:calc(var(--fade,1)*.7)}
+.lotus-plate{aspect-ratio:6/5;opacity:var(--fade,1);background:radial-gradient(ellipse 50% 50% at 50% 50%,#090A0C 74%,rgba(9,10,12,.6) 88%,transparent 100%)}
+@media (min-width:1024px){.lotus,.lotus-plate{left:auto;right:-5%;top:48%;width:70%;translate:0 calc(-50% + var(--drift,0px))}.lotus{opacity:calc(var(--fade,1)*.95)}}
 .lotus-video{display:block;width:100%;height:auto;aspect-ratio:6/5;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 68%,transparent 99%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 68%,transparent 99%)}
 @keyframes lotus-in{from{scale:.96;filter:blur(8px)}to{scale:1;filter:blur(0)}}
 .hero-copy{position:relative;z-index:10;text-shadow:0 1px 12px rgba(9,10,12,.6)}
