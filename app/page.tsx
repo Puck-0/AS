@@ -9,7 +9,7 @@ export default function Home(){return <>
 <div className="hero-copy lg:max-w-[62%]"><motion.p initial={{opacity:0}} animate={{opacity:1}} transition={{duration:.6,delay:.1}} className="eyebrow mb-8 flex items-center gap-3"><span className="h-px w-8 bg-ti/60"/><T k="meta1"/></motion.p>
 <h1 className="display text-[clamp(44px,7.2vw,116px)]"><Words k="h1"/></h1>
 <motion.p initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:.8,delay:.45,ease:E}} className="lead mt-8 text-muted"><T k="hp"/></motion.p>
-<motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:.8,delay:.6,ease:E}} className="mt-10 flex flex-wrap gap-3"><Link href="/projects" className="btn" data-magnet><T k="explore"/></Link><Link href="/contact" className="btn ghost" data-magnet><T k="start"/></Link></motion.div></div>
+<motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:.8,delay:.6,ease:E}} className="mt-10 flex flex-wrap gap-3"><Link href="/projects" className="btn"><T k="explore"/></Link><Link href="/contact" className="btn ghost"><T k="start"/></Link></motion.div></div>
 
 <div className="eyebrow absolute bottom-6 hidden w-full items-center justify-between pe-10 md:flex"><span><T k="meta2"/></span><span className="flex items-center gap-3">Scroll<span className="h-8 w-px bg-gradient-to-b from-ti to-transparent"/></span></div></section></div>
 <section className={`${W} pt-16 pb-[clamp(88px,13vw,190px)]`}><div className="mb-14 flex items-end justify-between gap-6"><h2 className="display text-[clamp(38px,5vw,76px)]"><T k="fh"/></h2><Link href="/projects" className="shrink-0 text-sm text-ti"><T k="view"/> <span className="arrow" aria-hidden>→</span></Link></div>

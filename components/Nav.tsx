@@ -12,6 +12,6 @@ return <><header className={`sticky top-0 z-40 border-b transition duration-500 
 <span dir="ltr" className="display whitespace-nowrap text-[17px] sm:text-[21px]">AbdElSalame <i>Selimane</i></span></Link>
 <div className="hidden gap-7 text-sm text-muted lg:flex">{links.map(k=><Link key={k} href={href(k)} className={`relative py-1 transition duration-300 hover:text-warm ${(href(k)==="/"?p==="/":p.startsWith(href(k)))?"text-warm":""}`}><T k={k}/>{(href(k)==="/"?p==="/":p.startsWith(href(k)))&&<motion.span layoutId="nav-ul" transition={{duration:.4,ease:EASE}} className="absolute inset-x-0 -bottom-0.5 h-px bg-ti"/>}</Link>)}</div>
 <div role="group" aria-label="Language" className="flex text-xs">{(["en","fr","ar"] as L[]).map(x=><button key={x} aria-pressed={l===x} onClick={()=>set(x)} className={`min-h-11 min-w-9 px-2 uppercase transition ${l===x?"text-ti":"text-muted hover:text-warm"}`}>{x}</button>)}</div>
-<Link href="/contact" className="btn hidden lg:inline-flex" data-magnet><T k="start"/></Link>
+<Link href="/contact" className="btn hidden lg:inline-flex"><T k="start"/></Link>
 <button aria-label="Menu" className="h-11 w-11 border border-steel text-base lg:hidden" aria-expanded={o} onClick={()=>setO(!o)}>{o?"×":"≡"}</button></nav></header>
 {o&&<div className="fixed inset-0 top-[68px] z-30 flex flex-col justify-center gap-4 overflow-y-auto bg-void px-8 lg:hidden">{links.map(k=><Link key={k} href={href(k)} className="display text-5xl"><T k={k}/></Link>)}<Link href="/contact" className="btn mt-6 self-start"><T k="start"/></Link></div>}</>}
