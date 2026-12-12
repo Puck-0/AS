@@ -116,3 +116,7 @@ Object.assign(X.en,{dth:"The small details",dtp:"I work on the finest details an
 Object.assign(X.fr,{dth:"Les petits détails",dtp:"Je travaille les moindres détails et je prête attention à chaque petite chose de votre projet : espacements, mouvements, mots et rapidité. C’est ce qui donne à un projet son aspect abouti.",offer:"Tarif spécial sur votre première commande.",wamsg:"Bonjour AbdElSalame, j’aimerais parler d’un projet.",walabel:"Discuter sur WhatsApp"});
 Object.assign(X.ar,{dth:"التفاصيل الصغيرة",dtp:"أشتغل على أدق التفاصيل وأهتم بكل صغيرة في مشروعك: المسافات والحركة والصياغة والسرعة. هي ما يجعل المشروع يبدو مكتملًا.",offer:"سعر مميز على أول طلب.",wamsg:"مرحبًا عبد السلام، أريد أن أتحدث معك عن مشروع.",walabel:"تواصل عبر واتساب"});
 Object.assign(X.en,{emlabel:"Send an email"});Object.assign(X.fr,{emlabel:"Envoyer un e-mail"});Object.assign(X.ar,{emlabel:"أرسل بريدًا إلكترونيًا"});
+// v38: editorial section labels, back-to-top label
+Object.assign(X.en,{slw:"Selected work",slc:"What I create",slp:"Design philosophy",sla:"About the studio",slt:"Selected testimonials",sle:"Explore the studio",totop:"Back to top"});
+Object.assign(X.fr,{slw:"Sélection de projets",slc:"Ce que je crée",slp:"Philosophie de design",sla:"À propos du studio",slt:"Témoignages choisis",sle:"Explorer le studio",totop:"Retour en haut"});
+Object.assign(X.ar,{slw:"أعمال مختارة",slc:"ما أصنعه",slp:"فلسفة التصميم",sla:"عن الاستوديو",slt:"شهادات مختارة",sle:"استكشف الاستوديو",totop:"العودة إلى الأعلى"});
