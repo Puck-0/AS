@@ -1,47 +1,58 @@
 "use client";
 import {useEffect} from "react";import {zTile} from "./Zellij";
-// Mouse-only decoration for ONE tile field (the one whose svg carries data-hover). The whole motif under the pointer, an eight-pointed star
-// together with its eight small kites, takes a glaze colour of its own (star in the colour, kites in a deeper shade of it) and fades back
-// when the pointer moves on. Each motif always gets the same colour. The colour is also published as --zc on the enclosing <section>,
-// so words in that section (class zc-word) can follow it. The pattern is one SVG pattern, so the motif is found by geometry and a
-// coloured copy of it is drawn on top.
-const COL:[string,string][]=[["#3A82D6","#16355F"],["#27B5AE","#0D4D4A"],["#35A874","#134A32"],["#EDB93A","#6B4D0B"],["#D9653A","#6B2A12"],["#C23D5A","#561224"],["#EFE6CC","#6A614A"],["#6DB2E6","#1E4A70"]];
-type G=SVGGElement&{_t?:number};type St={cur:string|null;els:Map<string,G>};
+// Mouse-only decoration for ONE tile field (the svg that carries data-hover). Only the eight-pointed STARS take colour; the small kites,
+// diamonds and grout never do. The colour is a soft spot that follows the pointer (eased), so only the part of a star near the pointer is
+// coloured: on a star, that star's part; between two stars, each star's part facing the pointer, each in its own glaze colour.
+// Each star always has the same colour. The colour of the star the pointer is ON is also published as --zc on the enclosing <section>
+// (words with class zc-word follow it); between two stars the word keeps the first star's colour until the pointer reaches the next one.
+// The pattern is one SVG pattern, so stars are found by geometry and coloured copies are drawn on top, behind a moving radial mask.
+const COL=["#3A82D6","#27B5AE","#35A874","#EDB93A","#D9653A","#C23D5A","#EFE6CC","#6DB2E6"];
 const NS="http://www.w3.org/2000/svg";
+type St={g:SVGGElement;grad:SVGRadialGradientElement;els:Map<string,SVGPolygonElement>;cx:number;cy:number;in:boolean;cur:string|null;t?:number};
 const inside=(x:number,y:number,p:number[][])=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,yi]=p[i],[xj,yj]=p[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
 const hash=(s:string)=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+let uid=0;
+const make=(svg:SVGSVGElement):St|null=>{
+ const defs=svg.querySelector("defs"),g=svg.querySelector("g.zl-hl") as SVGGElement|null;if(!defs||!g)return null;
+ const id="zh"+uid++,grad=document.createElementNS(NS,"radialGradient");grad.setAttribute("id",id+"g");grad.setAttribute("gradientUnits","userSpaceOnUse");
+ for(const[o,a]of[[0,1],[.45,.9],[1,0]]){const s=document.createElementNS(NS,"stop");s.setAttribute("offset",String(o));s.setAttribute("stop-color","#fff");s.setAttribute("stop-opacity",String(a));grad.appendChild(s)}
+ const mask=document.createElementNS(NS,"mask");mask.setAttribute("id",id+"m");mask.setAttribute("maskUnits","userSpaceOnUse");
+ for(const[k,v]of Object.entries({x:"0",y:"0",width:"100%",height:"100%"}))mask.setAttribute(k,v);
+ const rect=document.createElementNS(NS,"rect");rect.setAttribute("width","100%");rect.setAttribute("height","100%");rect.setAttribute("fill",`url(#${id}g)`);mask.appendChild(rect);
+ defs.appendChild(grad);defs.appendChild(mask);g.setAttribute("mask",`url(#${id}m)`);g.style.opacity="0";
+ return {g,grad,els:new Map(),cx:0,cy:0,in:false,cur:null}};
 export default function ZHover(){
 useEffect(()=>{
  if(!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
- const rm=matchMedia("(prefers-reduced-motion:reduce)").matches,FADE=rm?300:1400;
+ const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
  const state=new WeakMap<SVGSVGElement,St>();let px=-1,py=-1,raf=0,mouse=false;
- const fade=(st:St,key:string|null)=>{if(!key)return;const el=st.els.get(key);if(!el)return;
-  el.style.transition=`opacity ${FADE}ms ease-out`;el.style.opacity="0";window.clearTimeout(el._t);
-  el._t=window.setTimeout(()=>{el.remove();if(st.els.get(key)===el)st.els.delete(key)},FADE+80)};
- const run=()=>{raf=0;
+ const tick=()=>{raf=0;let again=false;
   document.querySelectorAll<SVGSVGElement>(".zl svg[data-hover]").forEach(svg=>{
-   let st=state.get(svg);if(!st){st={cur:null,els:new Map()};state.set(svg,st)}
-   const sec=svg.closest("section") as HTMLElement|null;
-   const r=svg.getBoundingClientRect(),x=px-r.left,y=py-r.top;
-   if(!mouse||x<0||y<0||x>r.width||y>r.height){if(st.cur){fade(st,st.cur);st.cur=null}sec?.style.removeProperty("--zc");return}
-   const a=+(svg.dataset.a||0),oy=+(svg.dataset.oy||0),{P,polys,oct,per}=zTile(a),W=P*2;
-   const i=Math.floor(x/W),j=Math.floor((y-oy)/W),u=x-i*W,v=y-oy-j*W;
-   let hit:{k:number;sx:number;sy:number}|null=null;
-   for(const sx of[0,W]){for(const sy of[0,W]){for(let k=0;k<polys.length;k++)if(inside(u+sx,v+sy,polys[k].xy)){hit={k,sx,sy};break}if(hit)break}if(hit)break}
-   if(!hit||hit.k>=oct){if(st.cur){fade(st,st.cur);st.cur=null}return}
-   const o=Math.floor(hit.k/per),tx=i*W-hit.sx,ty=oy+j*W-hit.sy,cx=tx+Math.floor(o/3)*P,cy=ty+(o%3)*P,key=Math.round(cx)+":"+Math.round(cy);
-   if(st.cur===key)return;
-   fade(st,st.cur);st.cur=key;
-   const [base,deep]=COL[hash(key)%COL.length];
-   sec?.style.setProperty("--zc",base);
-   let el=st.els.get(key);
-   if(!el){el=document.createElementNS(NS,"g") as G;el.setAttribute("transform",`translate(${tx} ${ty})`);el.style.opacity="0";
-    for(let n=0;n<per;n++){const pl=document.createElementNS(NS,"polygon");pl.setAttribute("points",polys[o*per+n].pts);pl.setAttribute("fill",n?deep:base);el.appendChild(pl)}
-    (svg.querySelector("g.zl-hl")||svg).appendChild(el);st.els.set(key,el);void el.getBoundingClientRect()}
-   window.clearTimeout(el._t);el.style.transition="opacity .18s ease-out";el.style.opacity=".92"});
- };
- const move=(e:PointerEvent)=>{mouse=e.pointerType==="mouse";px=e.clientX;py=e.clientY;if(!raf)raf=requestAnimationFrame(run)};
- const leave=()=>{mouse=false;if(!raf)raf=requestAnimationFrame(run)};
+   let st=state.get(svg);if(!st){const m=make(svg);if(!m)return;st=m;state.set(svg,st)}
+   const sec=svg.closest("section") as HTMLElement|null,r=svg.getBoundingClientRect(),x=px-r.left,y=py-r.top;
+   const on=mouse&&x>=0&&y>=0&&x<=r.width&&y<=r.height;
+   if(!on){if(st.in){st.in=false;st.cur=null;sec?.style.removeProperty("--zc");const s=st;s.g.style.transition="opacity .5s ease-out";s.g.style.opacity="0";window.clearTimeout(s.t);
+     s.t=window.setTimeout(()=>{if(!s.in){s.els.forEach(e=>e.remove());s.els.clear()}},600)}return}
+   const a=+(svg.dataset.a||0),oy=+(svg.dataset.oy||0),{P,polys}=zTile(a),R=P*.42;
+   if(!st.in){st.in=true;st.cx=x;st.cy=y;window.clearTimeout(st.t);st.g.style.transition="opacity .25s ease-out";st.g.style.opacity="1"}
+   else{const k=rm?1:.2;st.cx+=(x-st.cx)*k;st.cy+=(y-st.cy)*k;if(Math.abs(x-st.cx)+Math.abs(y-st.cy)>.4)again=true;else{st.cx=x;st.cy=y}}
+   st.grad.setAttribute("cx",String(st.cx));st.grad.setAttribute("cy",String(st.cy));st.grad.setAttribute("r",String(R));
+   // stars whose coloured part can show inside the spot
+   const want=new Set<string>(),reach=R+P/2;
+   for(let m=Math.floor((st.cx-reach)/P);m<=Math.ceil((st.cx+reach)/P);m++)for(let n=Math.floor((st.cy-oy-reach)/P);n<=Math.ceil((st.cy-oy+reach)/P);n++){
+    const cx=m*P,cy=oy+n*P;if(Math.hypot(st.cx-cx,st.cy-cy)>reach)continue;
+    const key=m+":"+n;want.add(key);
+    if(!st.els.has(key)){const pl=document.createElementNS(NS,"polygon");pl.setAttribute("points",polys[0].pts);pl.setAttribute("transform",`translate(${cx} ${cy})`);pl.setAttribute("fill",COL[hash(key)%COL.length]);st.g.appendChild(pl);st.els.set(key,pl)}}
+   st.els.forEach((el,key)=>{if(!want.has(key)){el.remove();st.els.delete(key)}});
+   // the star the pointer is on (not the eased spot) decides the word colour; between stars the previous colour stays
+   const m0=Math.round(x/P),n0=Math.round((y-oy)/P);
+   for(let dm=-1;dm<=1;dm++)for(let dn=-1;dn<=1;dn++){const m=m0+dm,n=n0+dn;
+    if(inside(x-m*P,y-oy-n*P,polys[0].xy)){const key=m+":"+n;if(key!==st.cur){st.cur=key;sec?.style.setProperty("--zc",COL[hash(key)%COL.length])}}}
+  });
+  if(again)raf=requestAnimationFrame(tick)};
+ const kick=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+ const move=(e:PointerEvent)=>{mouse=e.pointerType==="mouse";px=e.clientX;py=e.clientY;kick()};
+ const leave=()=>{mouse=false;kick()};
  addEventListener("pointermove",move,{passive:true});document.documentElement.addEventListener("pointerleave",leave);
  return()=>{removeEventListener("pointermove",move);document.documentElement.removeEventListener("pointerleave",leave);if(raf)cancelAnimationFrame(raf)}},[]);
 return null}
