@@ -90,10 +90,11 @@ main>*:not(.zl){position:relative}
 .surface::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(380px circle at var(--sx,50%) var(--sy,50%),rgba(185,195,207,.09),transparent 62%)}
 .surface:hover::after{opacity:1}}
 
-/* Home only: the tiles thin out where the flower sits, so they appear to be behind it and no dark disc is needed. */
-main:has(.lotus-wrap)>.zl-top{
- --fcx:50%;--fcy:calc((100svh - 68px)*.44);--frx:calc(min(138vw,900px)*.4);--fry:calc(min(138vw,900px)*.3);
- -webkit-mask-image:radial-gradient(ellipse 85% 100% at 50% 0%,#000 0%,rgba(0,0,0,.55) 42%,transparent 100%),radial-gradient(ellipse var(--frx) var(--fry) at var(--fcx) var(--fcy),transparent 45%,#000 100%);
- mask-image:radial-gradient(ellipse 85% 100% at 50% 0%,#000 0%,rgba(0,0,0,.55) 42%,transparent 100%),radial-gradient(ellipse var(--frx) var(--fry) at var(--fcx) var(--fcy),transparent 45%,#000 100%);
- -webkit-mask-composite:source-in;mask-composite:intersect}
-@media (min-width:1024px){main:has(.lotus-wrap)>.zl-top{--fcx:calc((100% - min(100%,1280px))/2 + min(100%,1280px)*.7);--fcy:calc((100svh - 68px)*.48);--frx:calc(min(100%,1280px)*.31);--fry:calc((100svh - 68px)*.36)}}
+/* Home only: the tiles thin out where the flower sits, so they look like they are behind it (the flower is screen-blended and
+   would otherwise let them show through). The mask is on the tiles' svg, on top of the .zl-top fade, written with plain values. */
+main:has(.lotus-wrap)>.zl-top svg{
+ -webkit-mask-image:radial-gradient(ellipse calc(min(138vw,900px)*.4) calc(min(138vw,900px)*.3) at 50% calc((100vh - 68px)*.44),transparent 45%,#000 100%);
+ mask-image:radial-gradient(ellipse calc(min(138vw,900px)*.4) calc(min(138vw,900px)*.3) at 50% calc((100vh - 68px)*.44),transparent 45%,#000 100%)}
+@media (min-width:1024px){main:has(.lotus-wrap)>.zl-top svg{
+ -webkit-mask-image:radial-gradient(ellipse min(31%,397px) calc((100vh - 68px)*.36) at calc(50% + min(20%,256px)) calc((100vh - 68px)*.48),transparent 45%,#000 100%);
+ mask-image:radial-gradient(ellipse min(31%,397px) calc((100vh - 68px)*.36) at calc(50% + min(20%,256px)) calc((100vh - 68px)*.48),transparent 45%,#000 100%)}}
