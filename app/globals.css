@@ -27,13 +27,11 @@ html,body{max-width:100%;overflow-x:clip}
 .surface{position:relative;overflow:hidden;isolation:isolate}.surface::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px 200px at 18% 0%,rgba(141,170,198,.08),transparent 70%)}
 .surface:hover{border-color:rgba(185,195,207,.22);transition:border-color .4s}
 
-/* The flower is screen-blended (its black video background disappears), but screen also lets anything lighter behind it show through.
-   An opaque plate in the page colour sits between the zellij and the flower, so the tiles stay behind the petals instead of printing on them. */
+/* The flower is screen-blended so its black video background disappears. Screen also lets lighter things behind it show through,
+   so on the home page the zellij tiles fade out in the flower's area (see main:has(.lotus-wrap) below) instead of printing on the petals. */
 .lotus-wrap{position:absolute;inset:0;pointer-events:none}
-.lotus,.lotus-plate{position:absolute;left:50%;top:44%;width:138vw;max-width:900px;translate:-50% calc(-50% + var(--drift,0px));pointer-events:none;animation:lotus-in 1.8s cubic-bezier(.2,.7,.2,1) both}
-.lotus{mix-blend-mode:screen;opacity:calc(var(--fade,1)*.7)}
-.lotus-plate{aspect-ratio:6/5;opacity:var(--fade,1);background:radial-gradient(ellipse 50% 50% at 50% 50%,#090A0C 74%,rgba(9,10,12,.6) 88%,transparent 100%)}
-@media (min-width:1024px){.lotus,.lotus-plate{left:auto;right:-5%;top:48%;width:70%;translate:0 calc(-50% + var(--drift,0px))}.lotus{opacity:calc(var(--fade,1)*.95)}}
+.lotus{position:absolute;left:50%;top:44%;width:138vw;max-width:900px;translate:-50% calc(-50% + var(--drift,0px));pointer-events:none;animation:lotus-in 1.8s cubic-bezier(.2,.7,.2,1) both;mix-blend-mode:screen;opacity:calc(var(--fade,1)*.7)}
+@media (min-width:1024px){.lotus{left:auto;right:-5%;top:48%;width:70%;translate:0 calc(-50% + var(--drift,0px));opacity:calc(var(--fade,1)*.95)}}
 .lotus-video{display:block;width:100%;height:auto;aspect-ratio:6/5;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 68%,transparent 99%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 68%,transparent 99%)}
 @keyframes lotus-in{from{scale:.96;filter:blur(8px)}to{scale:1;filter:blur(0)}}
 .hero-copy{position:relative;z-index:10;text-shadow:0 1px 12px rgba(9,10,12,.6)}
@@ -91,3 +89,11 @@ main>*:not(.zl){position:relative}
 @media (hover:hover) and (pointer:fine){
 .surface::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(380px circle at var(--sx,50%) var(--sy,50%),rgba(185,195,207,.09),transparent 62%)}
 .surface:hover::after{opacity:1}}
+
+/* Home only: the tiles thin out where the flower sits, so they appear to be behind it and no dark disc is needed. */
+main:has(.lotus-wrap)>.zl-top{
+ --fcx:50%;--fcy:calc((100svh - 68px)*.44);--frx:calc(min(138vw,900px)*.4);--fry:calc(min(138vw,900px)*.3);
+ -webkit-mask-image:radial-gradient(ellipse 85% 100% at 50% 0%,#000 0%,rgba(0,0,0,.55) 42%,transparent 100%),radial-gradient(ellipse var(--frx) var(--fry) at var(--fcx) var(--fcy),transparent 45%,#000 100%);
+ mask-image:radial-gradient(ellipse 85% 100% at 50% 0%,#000 0%,rgba(0,0,0,.55) 42%,transparent 100%),radial-gradient(ellipse var(--frx) var(--fry) at var(--fcx) var(--fcy),transparent 45%,#000 100%);
+ -webkit-mask-composite:source-in;mask-composite:intersect}
+@media (min-width:1024px){main:has(.lotus-wrap)>.zl-top{--fcx:calc((100% - min(100%,1280px))/2 + min(100%,1280px)*.7);--fcy:calc((100svh - 68px)*.48);--frx:calc(min(100%,1280px)*.31);--fry:calc((100svh - 68px)*.36)}}
