@@ -50,6 +50,7 @@ html,body{max-width:100%;overflow-x:clip}
 .zl-corner.zl-end{inset-inline-end:0}.zl-corner.zl-start{inset-inline-start:0}
 .zl-corner.zl-t{top:0}.zl-corner.zl-b{bottom:0;top:auto}
 .zl-corner.zl-end.zl-t{-webkit-mask-image:radial-gradient(ellipse 80% 90% at 100% 0%,#000 0%,rgba(0,0,0,.45) 40%,transparent 85%);mask-image:radial-gradient(ellipse 80% 90% at 100% 0%,#000 0%,rgba(0,0,0,.45) 40%,transparent 85%)}
+.zl-corner.zl-end.zl-b{-webkit-mask-image:radial-gradient(ellipse 80% 90% at 100% 100%,#000 0%,rgba(0,0,0,.4) 38%,transparent 82%);mask-image:radial-gradient(ellipse 80% 90% at 100% 100%,#000 0%,rgba(0,0,0,.4) 38%,transparent 82%)}
 .zl-corner.zl-start.zl-b{-webkit-mask-image:radial-gradient(ellipse 80% 90% at 0% 100%,#000 0%,rgba(0,0,0,.45) 40%,transparent 85%);mask-image:radial-gradient(ellipse 80% 90% at 0% 100%,#000 0%,rgba(0,0,0,.45) 40%,transparent 85%)}
 .zl-frieze{position:relative;width:100%;border-block:1px solid rgba(185,195,207,.08);-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent);mask-image:linear-gradient(90deg,transparent,#000 26%,#000 74%,transparent)}
 .zl-rosette{right:-14%;top:50%;width:min(92vw,820px);aspect-ratio:1;translate:0 -50%;-webkit-mask-image:radial-gradient(circle,#000 22%,transparent 68%);mask-image:radial-gradient(circle,#000 22%,transparent 68%)}
