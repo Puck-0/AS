@@ -111,3 +111,7 @@ Object.assign(X.ar,{bd8:"تعرّف على ما أُنجز حتى الآن."});
 Object.assign(X.en,{mailsub:"New project",mailbody:"Hello AbdElSalame,\n\nI would like you to build me "});
 Object.assign(X.fr,{mailsub:"Nouveau projet",mailbody:"Bonjour AbdElSalame,\n\nJ’aimerais que vous me réalisiez "});
 Object.assign(X.ar,{mailsub:"مشروع جديد",mailbody:"مرحبًا عبد السلام،\n\nأريد منك أن تصنع لي "});
+// Details statement, first-order offer, WhatsApp button
+Object.assign(X.en,{dth:"The small details",dtp:"I work on the finest details and care about every small thing in your project: spacing, motion, wording and speed. They are what make a project feel finished.",offer:"Special price on your first order.",wamsg:"Hello AbdElSalame, I’d like to talk about a project.",walabel:"Chat on WhatsApp"});
+Object.assign(X.fr,{dth:"Les petits détails",dtp:"Je travaille les moindres détails et je prête attention à chaque petite chose de votre projet : espacements, mouvements, mots et rapidité. C’est ce qui donne à un projet son aspect abouti.",offer:"Tarif spécial sur votre première commande.",wamsg:"Bonjour AbdElSalame, j’aimerais parler d’un projet.",walabel:"Discuter sur WhatsApp"});
+Object.assign(X.ar,{dth:"التفاصيل الصغيرة",dtp:"أشتغل على أدق التفاصيل وأهتم بكل صغيرة في مشروعك: المسافات والحركة والصياغة والسرعة. هي ما يجعل المشروع يبدو مكتملًا.",offer:"سعر مميز على أول طلب.",wamsg:"مرحبًا عبد السلام، أريد أن أتحدث معك عن مشروع.",walabel:"تواصل عبر واتساب"});

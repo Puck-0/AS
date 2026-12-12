@@ -20,8 +20,7 @@ return <div className="mx-auto grid max-w-[1280px] gap-16 px-5 pb-32 pt-20 md:px
 <div>{L("phone","phone")}<input id="phone" name="phone" type="tel" dir="ltr" autoComplete="tel" className={c("phone")}/></div>
 <div className="grid gap-5 sm:grid-cols-2"><div>{L("pc","pc")}<select id="pc" name="pc" className={c("pc")}><option>Email</option><option>WhatsApp</option><option>Phone</option></select></div>
 <div>{L("pt","pt")}<select id="pt" name="pt" className={c("pt")}>{[1,2,3,4,5,6,7].map(i=><option key={i}>{t("s"+i)}</option>)}</select></div>
-<div>{L("bd","bd")}<select id="bd" name="bd" className={c("bd")}><option>—</option><option>&lt; 1k</option><option>1k – 5k</option><option>5k +</option></select></div>
-<div>{L("tl","tl")}<select id="tl" name="tl" className={c("tl")}><option>{t("t1")}</option><option>{t("t2")}</option><option>{t("t3")}</option></select></div></div>
+<div className="sm:col-span-2">{L("tl","tl")}<select id="tl" name="tl" className={c("tl")}><option>{t("t1")}</option><option>{t("t2")}</option><option>{t("t3")}</option></select></div></div>
 <div>{L("msg","msg")}<textarea id="msg" name="msg" dir="auto" rows={5} aria-invalid={!!e.msg} className={c("msg")}/>{Er("msg")}</div>
 <div>{L("ex","ex")}<textarea id="ex" name="ex" dir="auto" rows={3} className={c("ex")}/></div>
 <p className="text-xs text-muted"><T k="privnote"/> <Link href="/privacy" className="text-ti underline"><T k="privacy"/></Link></p>
