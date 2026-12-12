@@ -117,3 +117,5 @@ main:has(.lotus-wrap)>.zl-top svg{
 .totop:hover{border-color:rgba(185,195,207,.6)}.totop svg{transition:translate .3s}.totop:hover svg{translate:0 -3px}
 /* Zellij corner for the start/top position (Selected work) */
 .zl-corner.zl-start.zl-t{-webkit-mask-image:radial-gradient(ellipse 80% 90% at 0% 0%,#000 0%,rgba(0,0,0,.45) 40%,transparent 85%);mask-image:radial-gradient(ellipse 80% 90% at 0% 0%,#000 0%,rgba(0,0,0,.45) 40%,transparent 85%)}
+/* "Careful engineering" follows the colour of the zellij motif under the pointer (set as --zc by ZHover on the section) */
+.zc-word{color:var(--zc,rgba(185,195,207,.9));transition:color .5s ease}

@@ -22,17 +22,18 @@ function tile(a:number){
  for(let i=0;i<2;i++)for(let j=0;j<2;j++){const x=i*P+P/2,y=j*P+P/2;out.push(sh(C.s,[[x+h,y],[x,y+h],[x-h,y],[x,y-h]],.94))}
  return {P,out}}
 const cache:Record<number,ReturnType<typeof tile>>={};
-function Tiling({a,offsetY=0}:{a:number;offsetY?:number}){
+function Tiling({a,offsetY=0,hover=false}:{a:number;offsetY?:number;hover?:boolean}){
  const id="z"+useId().replace(/[^a-zA-Z0-9]/g,""),t=cache[a]??(cache[a]=tile(a));
- return <svg aria-hidden focusable="false" width="100%" height="100%" data-a={a} data-oy={f(offsetY)}><defs><pattern id={id} patternUnits="userSpaceOnUse" width={t.P*2} height={t.P*2} patternTransform={`translate(0 ${f(offsetY)})`}>{t.out.map((s,i)=><polygon key={i} points={s.p} fill={s.c}/>)}</pattern></defs><rect width="100%" height="100%" fill={C.g}/><rect width="100%" height="100%" fill={`url(#${id})`}/><g className="zl-hl"/></svg>}
+ return <svg aria-hidden focusable="false" width="100%" height="100%" data-a={a} data-oy={f(offsetY)} data-hover={hover?"":undefined}><defs><pattern id={id} patternUnits="userSpaceOnUse" width={t.P*2} height={t.P*2} patternTransform={`translate(0 ${f(offsetY)})`}>{t.out.map((s,i)=><polygon key={i} points={s.p} fill={s.c}/>)}</pattern></defs><rect width="100%" height="100%" fill={C.g}/><rect width="100%" height="100%" fill={`url(#${id})`}/><g className="zl-hl"/></svg>}
 // Geometry for the hover colours (see ZHover): the tile cell of a given size, with each polygon parsed to numbers.
-export function zTile(a:number){const t=cache[a]??(cache[a]=tile(a));return {P:t.P,polys:t.out.map(s=>({pts:s.p,xy:s.p.split(" ").map(q=>q.split(",").map(Number) as Pt)}))}}
+// The first 81 polygons are the 9 octagons (3x3, column by column), 9 polygons each: the eight-pointed star first, then its 8 kites.
+export function zTile(a:number){const t=cache[a]??(cache[a]=tile(a));return {P:t.P,oct:81,per:9,polys:t.out.map(s=>({pts:s.p,xy:s.p.split(" ").map(q=>q.split(",").map(Number) as Pt)}))}}
 // The studio signature motif: the eight-pointed khatam, two squares turned 45 degrees. Used as a numbering marker and signature.
 export function Khatam({className=""}:{className?:string}){return <svg aria-hidden focusable="false" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" strokeWidth="1.1" className={className}><rect x="-7" y="-7" width="14" height="14"/><rect x="-7" y="-7" width="14" height="14" transform="rotate(45)"/></svg>}
 // Tiles hanging from the top edge of every page; they fade out downward so they never sit behind the hero flower or the headings.
 export function ZTop(){return <div aria-hidden className="zl zl-top"><Tiling a={38}/></div>}
 // A soft corner of tiles bleeding in from a section edge (side = "end" | "start").
-export function ZCorner({side="end",top=true}:{side?:"end"|"start";top?:boolean}){return <div aria-hidden className={`zl zl-corner zl-${side} ${top?"zl-t":"zl-b"}`}><Tiling a={34}/></div>}
+export function ZCorner({side="end",top=true,hover=false}:{side?:"end"|"start";top?:boolean;hover?:boolean}){return <div aria-hidden className={`zl zl-corner zl-${side} ${top?"zl-t":"zl-b"}`}><Tiling a={34} hover={hover}/></div>}
 // A one-row band of tiles used as a section divider.
 export function Frieze({full=false}:{full?:boolean}){const a=20,P=a*(1+Math.SQRT2);return <div aria-hidden className={"zl-frieze"+(full?" full":"")} style={{height:Math.round(P)}}><Tiling a={a} offsetY={P/2}/></div>}
 // Small tile corner inside a card (parent needs position:relative + isolation:isolate, as .surface has).
