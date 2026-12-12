@@ -51,8 +51,9 @@ const RO:Shape[]=(()=>{const R=330,o:Shape[]=[],s:Pt[]=[];
 export function Rosette(){return <div aria-hidden className="zl zl-rosette"><svg viewBox="-340 -340 680 680" focusable="false" width="100%" height="100%">{RO.map((s,i)=><polygon key={i} points={s.p} fill={s.c}/>)}</svg></div>}
 
 // Section divider: two hairlines draw outward from a khatam that turns into place as the divider scrolls into view.
-export function Orn(){const L="relative h-px flex-1 overflow-hidden bg-gradient-to-r from-transparent to-ti/35",G=<motion.span className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-ti/90 to-transparent" initial={{x:"-100%"}} whileInView={{x:"380%"}} viewport={{once:true,margin:"-10%"}} transition={{duration:2.1,delay:1,ease:EASE}}/>;
-return <div aria-hidden className="mx-auto flex max-w-[1280px] items-center gap-5 px-5 md:px-10">
-<motion.span className={L+" origin-right"} initial={{scaleX:0}} whileInView={{scaleX:1}} viewport={{once:true,margin:"-10%"}} transition={{duration:1.1,ease:EASE}}>{G}</motion.span>
+export function Orn(){const base="relative h-px flex-1 overflow-hidden",G=(dir:1|-1)=><motion.span className={"absolute inset-y-0 w-1/3 "+(dir>0?"left-0 bg-gradient-to-r":"right-0 bg-gradient-to-l")+" from-transparent via-ti/90 to-transparent"} initial={{x:dir>0?"-100%":"100%"}} whileInView={{x:dir>0?"380%":"-380%"}} viewport={{once:true,margin:"-10%"}} transition={{duration:2.1,delay:1,ease:EASE}}/>;
+// Both lines run toward the centre star: the start-side line's glint travels left to right, the end-side line's glint travels right to left (no CSS rotation, which motion's inline transform would override).
+return <div aria-hidden dir="ltr" className="mx-auto flex max-w-[1280px] items-center gap-5 px-5 md:px-10">
+<motion.span className={base+" origin-right bg-gradient-to-r from-transparent to-ti/35"} initial={{scaleX:0}} whileInView={{scaleX:1}} viewport={{once:true,margin:"-10%"}} transition={{duration:1.1,ease:EASE}}>{G(1)}</motion.span>
 <motion.span initial={{opacity:0,rotate:-45,scale:.5}} whileInView={{opacity:1,rotate:0,scale:1}} viewport={{once:true,margin:"-10%"}} transition={{duration:.9,ease:EASE}}><Khatam className="h-5 w-5 text-ti/70"/></motion.span>
-<motion.span className={L+" origin-left rotate-180"} initial={{scaleX:0}} whileInView={{scaleX:1}} viewport={{once:true,margin:"-10%"}} transition={{duration:1.1,ease:EASE}}>{G}</motion.span></div>}
+<motion.span className={base+" origin-left bg-gradient-to-l from-transparent to-ti/35"} initial={{scaleX:0}} whileInView={{scaleX:1}} viewport={{once:true,margin:"-10%"}} transition={{duration:1.1,ease:EASE}}>{G(-1)}</motion.span></div>}
