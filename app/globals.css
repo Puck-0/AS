@@ -87,3 +87,12 @@ main>*:not(.zl){position:relative}
 .bfx-top{z-index:2}
 .bfx-veil{position:absolute;inset:0;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 @media (prefers-reduced-motion:reduce){.plate{transition:none}}
+
+/* Mouse-only extras (see components/Fx.tsx) */
+.cur{position:fixed;left:0;top:0;width:26px;height:26px;border:1px solid rgba(185,195,207,.5);border-radius:50%;pointer-events:none;z-index:70;opacity:0;transition:width .25s,height .25s,background-color .25s,border-color .25s,opacity .3s}
+.cur.on{opacity:1}.cur.big{width:46px;height:46px;background:rgba(185,195,207,.1);border-color:rgba(185,195,207,.9)}
+@media (hover:none),(pointer:coarse){.cur{display:none}}
+@media (hover:hover) and (pointer:fine){
+.surface::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(380px circle at var(--sx,50%) var(--sy,50%),rgba(185,195,207,.09),transparent 62%)}
+.surface:hover::after{opacity:1}
+[data-magnet]{translate:var(--mg-x,0px) var(--mg-y,0px);transition-property:translate,color,background-color,border-color,box-shadow,transform,opacity;transition-duration:.35s;transition-timing-function:cubic-bezier(.2,.7,.2,1)}}

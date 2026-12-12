@@ -1,5 +1,5 @@
 "use client";
-import {useId} from "react";
+import {useId} from "react";import {motion} from "motion/react";import {EASE} from "@/lib/motion";
 // Tlemcen-inspired zellij in near-black tones. Tiles differ by a few percent of luminance; the darker grout shows between pieces.
 const C={a:"#242A33",b:"#1A1E25",k:"#0E1115",s:"#1D2128",g:"#040405",c:"#1F252D"};
 type Pt=[number,number];type Shape={c:string;p:string};
@@ -49,3 +49,10 @@ const RO:Shape[]=(()=>{const R=330,o:Shape[]=[],s:Pt[]=[];
   o.push(sh(C.s,[pt(0,0,.69*R,t),pt(0,0,.8*R,t-4.5),pt(0,0,.97*R,t),pt(0,0,.8*R,t+4.5)],.9))}
  return o})();
 export function Rosette(){return <div aria-hidden className="zl zl-rosette"><svg viewBox="-340 -340 680 680" focusable="false" width="100%" height="100%">{RO.map((s,i)=><polygon key={i} points={s.p} fill={s.c}/>)}</svg></div>}
+
+// Section divider: two hairlines draw outward from a khatam that turns into place as the divider scrolls into view.
+export function Orn(){const L="h-px flex-1 bg-gradient-to-r from-transparent to-ti/35";
+return <div aria-hidden className="mx-auto flex max-w-[1280px] items-center gap-5 px-5 md:px-10">
+<motion.span className={L+" origin-right"} initial={{scaleX:0}} whileInView={{scaleX:1}} viewport={{once:true,margin:"-10%"}} transition={{duration:1.1,ease:EASE}}/>
+<motion.span initial={{opacity:0,rotate:-45,scale:.5}} whileInView={{opacity:1,rotate:0,scale:1}} viewport={{once:true,margin:"-10%"}} transition={{duration:.9,ease:EASE}}><Khatam className="h-5 w-5 text-ti/70"/></motion.span>
+<motion.span className={L+" origin-left rotate-180"} initial={{scaleX:0}} whileInView={{scaleX:1}} viewport={{once:true,margin:"-10%"}} transition={{duration:1.1,ease:EASE}}/></div>}
