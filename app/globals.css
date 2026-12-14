@@ -119,3 +119,20 @@ main:has(.lotus-wrap)>.zl-top svg{
 .zl-corner.zl-start.zl-t{-webkit-mask-image:radial-gradient(ellipse 80% 90% at 0% 0%,#000 0%,rgba(0,0,0,.45) 40%,transparent 85%);mask-image:radial-gradient(ellipse 80% 90% at 0% 0%,#000 0%,rgba(0,0,0,.45) 40%,transparent 85%)}
 /* "Careful engineering" follows the colour of the zellij motif under the pointer (set as --zc by ZHover on the section) */
 .zc-word{color:var(--zc,rgba(185,195,207,.9));transition:color .5s ease}
+
+/* Ability chips and cards (projects). Square corners, titanium lines and a quiet tone per ability (--c): same language as the rest of the site. */
+.cap-chip{--c:#B9C3CF;display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:0 1rem 0 .8rem;border:1px solid #292D34;border-radius:2px;font-size:.82rem;color:#858B96;background:transparent;transition:background .3s,border-color .3s,color .3s}
+.cap-chip svg{color:var(--c);transition:color .3s}
+.cap-chip:hover{border-color:#B9C3CF;color:#F0EEE9}
+.cap-chip[aria-pressed=true]{background:#B9C3CF;border-color:#B9C3CF;color:#090A0C}
+.cap-chip[aria-pressed=true] svg{color:#090A0C}
+.cap-card{--c:#B9C3CF;position:relative;display:block;width:100%;padding:1.4rem;text-align:start;border:1px solid rgba(185,195,207,.1);border-radius:2px;background:linear-gradient(180deg,rgba(27,30,36,.65),rgba(17,19,24,.35));box-shadow:inset 0 1px 0 rgba(255,255,255,.04);cursor:pointer;transition:background .45s,border-color .45s,box-shadow .45s}
+.cap-card .tile{display:grid;place-items:center;width:52px;height:52px;border-radius:2px;color:var(--c);border:1px solid rgba(185,195,207,.22);background:rgba(9,10,12,.5);transition:background .45s,color .45s,border-color .45s}
+.cap-card:hover,.cap-card:focus-visible{border-color:color-mix(in srgb,var(--c) 50%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,#1B1E24),rgba(17,19,24,.4))}
+.cap-card:hover .tile,.cap-card:focus-visible .tile{border-color:var(--c)}
+.cap-card:hover .tile svg,.cap-card:focus-visible .tile svg{animation:capwig .7s ease}
+.cap-card[aria-pressed=true]{border-color:var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 17%,#1B1E24),color-mix(in srgb,var(--c) 5%,#111318));box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 60px -34px color-mix(in srgb,var(--c) 60%,#000)}
+.cap-card[aria-pressed=true] .tile{background:var(--c);border-color:var(--c);color:#090A0C}
+.cap-card .cap-on{position:absolute;top:1rem;inset-inline-end:1rem;font-family:var(--f-mono),ui-monospace,monospace;font-size:10px;letter-spacing:.2em;color:var(--c);opacity:0;transition:opacity .3s}
+.cap-card[aria-pressed=true] .cap-on{opacity:1}
+@keyframes capwig{0%{transform:rotate(0) scale(1)}30%{transform:rotate(-8deg) scale(1.12)}60%{transform:rotate(6deg) scale(1.12)}100%{transform:rotate(0) scale(1)}}
