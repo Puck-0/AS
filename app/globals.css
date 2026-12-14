@@ -183,3 +183,8 @@ main:has(.lotus-wrap)>.zl-top svg{
 .ab-more{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:0 1rem;border:1px solid #292D34;border-radius:2px;font-size:.82rem;color:#F0EEE9;transition:background .3s,border-color .3s}
 .ab-more:hover,.ab-more:focus-visible{border-color:#B9C3CF;background:rgba(185,195,207,.08)}
 .ab-more svg{color:#B9C3CF;transition:transform .4s cubic-bezier(.2,.7,.2,1)}.ab-more svg.rot{transform:rotate(90deg)}
+
+/* Ability chips on the projects page: one endless strip */
+.chip-wrap{margin-inline:calc(50% - 50vw);padding-block:4px}
+.chip-set{display:flex;gap:.6rem;padding-inline-end:.6rem}
+.chip-set .cap-chip{flex:none;white-space:nowrap}
