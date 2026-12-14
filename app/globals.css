@@ -135,3 +135,12 @@ main:has(.lotus-wrap)>.zl-top svg{
 .cap-card .cap-on{position:absolute;top:1rem;inset-inline-end:1rem;font-family:var(--f-mono),ui-monospace,monospace;font-size:10px;letter-spacing:.2em;color:var(--c);opacity:0;transition:opacity .3s}
 .cap-card[aria-pressed=true] .cap-on{opacity:.9}
 @keyframes capwig{0%{transform:rotate(0) scale(1)}30%{transform:rotate(-8deg) scale(1.1)}60%{transform:rotate(6deg) scale(1.1)}100%{transform:rotate(0) scale(1)}}
+
+/* Related projects: slow strip moving to the right, pauses on hover, focus or touch */
+.rel-strip{display:flex;width:max-content;max-width:none;animation:relmove 70s linear infinite;will-change:transform}
+.rel-wrap{overflow:hidden;margin-inline:-1.25rem}
+.rel-set{display:flex;align-items:flex-start;gap:1.5rem;padding-inline-end:1.5rem}
+.rel-item{width:min(80vw,400px);flex:none}
+.rel-wrap:hover .rel-strip,.rel-wrap:focus-within .rel-strip,.rel-wrap:active .rel-strip{animation-play-state:paused}
+@keyframes relmove{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.rel-wrap{overflow-x:auto}.rel-strip{animation:none!important}}
