@@ -313,3 +313,6 @@ Object.assign(X.fr,{cap_devices:"Téléphone et ordinateur",capd_devices:"S’af
 Object.assign(X.ar,{cap_devices:"الهاتف والحاسوب",capd_devices:"يظهر بشكل سليم ويعمل جيدا على كل أحجام الشاشات.",capx_devices:"الموقع نفسه يتكيّف مع الشاشة التي بين يديك. على الهاتف يُبنى للإبهام بأزرار كبيرة وقائمة تنزلق، وعلى الحاسوب يستفيد من الشاشة العريضة بصور أكبر ومحتوى أكثر في النظرة الواحدة. ولا شيء يُقطع في الحالتين.",asport_store_devices:"يظهر ويعمل بالجودة نفسها على الهاتف والحاسوب، وتتكيّف الواجهة مع كل شاشة."});
 
 Object.assign(X.en,{abshow:"Show all",abless:"Show less"});Object.assign(X.fr,{abshow:"Tout afficher",abless:"Réduire"});Object.assign(X.ar,{abshow:"عرض الكل",abless:"عرض أقل"});
+Object.assign(X.en,{gprev:"Previous image",gnext:"Next image"});
+Object.assign(X.fr,{gprev:"Image précédente",gnext:"Image suivante"});
+Object.assign(X.ar,{gprev:"الصورة السابقة",gnext:"الصورة التالية"});
