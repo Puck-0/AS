@@ -12,7 +12,7 @@ const rep=n>1&&n<6?Math.ceil(6/n):1,slots=Array.from({length:n*rep},(_,k)=>k%n),
 const go=(d:number)=>setI(v=>((v+d)%m+m)%m);
 const off=(k:number)=>{let d=((k-i)%m+m)%m;if(d>m/2)d-=m;return d};
 const arrow="absolute top-1/2 z-20 grid h-9 w-9 -translate-y-1/2 place-items-center border border-ti/30 bg-black/65 text-ti backdrop-blur transition hover:border-ti hover:bg-ti hover:text-void active:scale-95 md:h-11 md:w-11";
-const ease="transition-[transform,opacity,filter] duration-500 ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none";
+const ease="transition-[transform,opacity,filter] duration-[900ms] ease-[cubic-bezier(.45,.05,.25,1)] motion-reduce:transition-none";
 return <div dir="ltr" role="region" aria-roledescription="carousel" aria-label={name} tabIndex={0} onKeyDown={e=>{if(e.key==="ArrowLeft")go(-1);if(e.key==="ArrowRight")go(1)}}
 onTouchStart={e=>{sx.current=e.touches[0].clientX}} onTouchEnd={e=>{if(sx.current===null)return;const d=e.changedTouches[0].clientX-sx.current;sx.current=null;if(Math.abs(d)>40)go(d>0?-1:1)}}
 className="absolute inset-0 select-none overflow-hidden bg-graphite outline-none">
