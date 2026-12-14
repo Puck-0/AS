@@ -4,7 +4,7 @@ import {motion} from "motion/react";import {T,useL,L} from "@/lib/i18n";import {
 const links=["home","projects","services","about","testimonials","contact"].filter(k=>k!=="testimonials"||SITE.showTestimonials);const href=(k:string)=>k==="home"?"/":"/"+k;
 export default function Nav(){const p=usePathname(),{l,set}=useL();const[o,setO]=useState(false),[s,setS]=useState(false);
 useEffect(()=>{const f=()=>setS(scrollY>20);f();addEventListener("scroll",f,{passive:true});return()=>removeEventListener("scroll",f)},[]);
-useEffect(()=>setO(false),[p]);useEffect(()=>{document.body.style.overflow=o?"hidden":"";return()=>{document.body.style.overflow=""}},[o]);
+useEffect(()=>setO(false),[p]);useEffect(()=>{const h=document.documentElement;h.style.overflow=o?"hidden":"";return()=>{h.style.overflow=""}},[o]);
 return <><header className={`sticky top-0 z-40 border-b transition duration-500 ease-lux ${s?"border-steel bg-void/85 backdrop-blur-md":"border-transparent"}`}>
 <nav aria-label="Main" className="mx-auto flex h-[68px] max-w-[1280px] items-center gap-3 px-5 sm:gap-8 md:px-10">
 <Link href="/" aria-label="AbdElSalame Selimane" className="me-auto flex items-center gap-3">
