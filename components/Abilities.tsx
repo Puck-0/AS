@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";import {useEffect,useState} from "react";
 import {T} from "@/lib/i18n";import {P,K} from "@/lib/data";import {Ico,capStyle,CAP_ORDER} from "./Caps";import RelStrip from "./RelStrip";
-// "What I can do". Default view: an endless strip of icons you can swipe, drifting slowly to the right. Tap one to read a plain explanation under the strip.
+// "What I can do". Default view: an endless strip of icons you can swipe, drifting slowly to the left. Tap one to read a plain explanation under the strip.
 // The arrow in the corner switches to a tidy grid with every ability at once; there a tap opens the explanation in place.
 function Body({id}:{id:string}){const seen=P.filter(p=>p.caps.includes(id));
 return <><p className="text-warm/90"><T k={"capx_"+id}/></p>
