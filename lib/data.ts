@@ -8,7 +8,10 @@ export const P:Project[]=[
  stack:["React 18","TypeScript","Vite","Capacitor 8","epub.js","PDF.js","IndexedDB","Zustand","Supabase","GitHub Actions"]},
 {slug:"req-calculator",name:"REQ Calculator",cat:"webapps",features:7,shots:["/projects/req-1.webp","/projects/req-2.webp"],ratio:"600/1277",mark:"REQ",link:"https://abdelsalameselimane-cloud.github.io/A/",
  tech:["JavaScript","Firebase"],
- stack:["HTML","CSS","JavaScript","Firebase","XLSX / CSV export"]}];
+ stack:["HTML","CSS","JavaScript","Firebase","XLSX / CSV export"]},
+{slug:"asport-store",name:"ASport Store",cat:"webapps",wide:true,features:10,image:"/projects/asport-store.webp",link:"https://store-gules-three.vercel.app/",
+ tech:["Next.js","Supabase","Stripe"],
+ stack:["Next.js 16","React 19","TypeScript","Tailwind CSS 4","Supabase (Postgres, RLS, Auth, Storage)","Google OAuth","Stripe Checkout","Vercel"]}];
 
 // Text keys use underscores (req_calculator_name) while URLs use hyphens (req-calculator).
 export const K=(p:Project)=>p.slug.replace(/-/g,"_");
