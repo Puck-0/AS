@@ -120,20 +120,18 @@ main:has(.lotus-wrap)>.zl-top svg{
 /* "Careful engineering" follows the colour of the zellij motif under the pointer (set as --zc by ZHover on the section) */
 .zc-word{color:var(--zc,rgba(185,195,207,.9));transition:color .5s ease}
 
-/* Ability chips and cards (projects). Square corners and titanium lines like the rest of the site; each ability lights up in its own colour (--c) on hover, focus or touch. */
+/* Ability chips and cards (projects). Square corners and titanium lines like the rest of the site; each ability lights up softly in its own colour (--c) on hover, focus or touch. */
 .cap-chip{--c:#B9C3CF;display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:0 1rem 0 .8rem;border:1px solid #292D34;border-radius:2px;font-size:.82rem;color:#858B96;background:transparent;transition:background .3s,border-color .3s,color .3s}
 .cap-chip svg{color:var(--c);transition:color .3s}
-.cap-chip:hover,.cap-chip:focus-visible,.cap-chip:active{border-color:var(--c);color:#F0EEE9;background:color-mix(in srgb,var(--c) 16%,transparent)}
-.cap-chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#090A0C}
-.cap-chip[aria-pressed=true] svg{color:#090A0C}
-.cap-card{--c:#B9C3CF;position:relative;display:block;width:100%;padding:1.4rem;text-align:start;border:1px solid rgba(185,195,207,.1);border-radius:2px;background:linear-gradient(180deg,rgba(27,30,36,.65),rgba(17,19,24,.35));box-shadow:inset 0 1px 0 rgba(255,255,255,.04);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .35s,border-color .35s,box-shadow .35s,transform .35s cubic-bezier(.2,.7,.2,1)}
-.cap-card .tile{display:grid;place-items:center;width:52px;height:52px;border-radius:2px;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 12%,#090A0C);transition:background .35s,color .35s,border-color .35s,transform .35s cubic-bezier(.2,.7,.2,1)}
-.cap-card:hover,.cap-card:focus-visible,.cap-card:active{border-color:var(--c);transform:translateY(-3px);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 30%,#14171c),color-mix(in srgb,var(--c) 10%,#111318));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 28px 50px -28px color-mix(in srgb,var(--c) 80%,#000)}
-.cap-card:hover .tile,.cap-card:focus-visible .tile,.cap-card:active .tile{background:var(--c);border-color:var(--c);color:#090A0C;transform:scale(1.06)}
+.cap-chip:hover,.cap-chip:focus-visible,.cap-chip:active{border-color:color-mix(in srgb,var(--c) 60%,transparent);color:#F0EEE9;background:color-mix(in srgb,var(--c) 8%,transparent)}
+.cap-chip[aria-pressed=true]{background:color-mix(in srgb,var(--c) 18%,#090A0C);border-color:var(--c);color:#F0EEE9}
+.cap-card{--c:#B9C3CF;position:relative;display:block;width:100%;padding:1.4rem;text-align:start;border:1px solid rgba(185,195,207,.1);border-radius:2px;background:linear-gradient(180deg,rgba(27,30,36,.65),rgba(17,19,24,.35));box-shadow:inset 0 1px 0 rgba(255,255,255,.04);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .4s,border-color .4s,box-shadow .4s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.cap-card .tile{display:grid;place-items:center;width:52px;height:52px;border-radius:2px;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);background:color-mix(in srgb,var(--c) 7%,#090A0C);transition:background .4s,color .4s,border-color .4s}
+.cap-card:hover,.cap-card:focus-visible,.cap-card:active{border-color:color-mix(in srgb,var(--c) 55%,transparent);transform:translateY(-2px);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 11%,#1B1E24),color-mix(in srgb,var(--c) 3%,#111318))}
+.cap-card:hover .tile,.cap-card:focus-visible .tile,.cap-card:active .tile{background:color-mix(in srgb,var(--c) 18%,#090A0C);border-color:color-mix(in srgb,var(--c) 70%,transparent)}
 .cap-card:hover .tile svg,.cap-card:focus-visible .tile svg,.cap-card:active .tile svg{animation:capwig .7s ease}
-.cap-card[aria-pressed=true]{border-color:var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 42%,#14171c),color-mix(in srgb,var(--c) 16%,#111318));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 32px 60px -28px color-mix(in srgb,var(--c) 90%,#000)}
-.cap-card[aria-pressed=true] .tile{background:var(--c);border-color:var(--c);color:#090A0C}
-.cap-card[aria-pressed=true] .display{color:#fff}
+.cap-card[aria-pressed=true]{border-color:color-mix(in srgb,var(--c) 75%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 17%,#1B1E24),color-mix(in srgb,var(--c) 5%,#111318));box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 26px 50px -34px color-mix(in srgb,var(--c) 55%,#000)}
+.cap-card[aria-pressed=true] .tile{background:color-mix(in srgb,var(--c) 26%,#090A0C);border-color:var(--c)}
 .cap-card .cap-on{position:absolute;top:1rem;inset-inline-end:1rem;font-family:var(--f-mono),ui-monospace,monospace;font-size:10px;letter-spacing:.2em;color:var(--c);opacity:0;transition:opacity .3s}
-.cap-card[aria-pressed=true] .cap-on{opacity:1;color:#fff}
-@keyframes capwig{0%{transform:rotate(0) scale(1)}30%{transform:rotate(-8deg) scale(1.12)}60%{transform:rotate(6deg) scale(1.12)}100%{transform:rotate(0) scale(1)}}
+.cap-card[aria-pressed=true] .cap-on{opacity:.9}
+@keyframes capwig{0%{transform:rotate(0) scale(1)}30%{transform:rotate(-8deg) scale(1.1)}60%{transform:rotate(6deg) scale(1.1)}100%{transform:rotate(0) scale(1)}}
