@@ -15,7 +15,7 @@ const arrow="absolute top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-c
 return <div dir="ltr" role="region" aria-roledescription="carousel" aria-label={name} tabIndex={0} onKeyDown={e=>{if(e.key==="ArrowLeft")go(-1);if(e.key==="ArrowRight")go(1)}}
 onTouchStart={e=>{sx.current=e.touches[0].clientX}} onTouchEnd={e=>{if(sx.current===null)return;const d=e.changedTouches[0].clientX-sx.current;sx.current=null;if(Math.abs(d)>40)go(d>0?-1:1)}}
 className="relative mx-auto w-full select-none overflow-hidden py-6 outline-none [--w:54%] md:[--w:38%]">
-<div className="relative w-full" style={{height:pad}}>
+<div className="relative w-full" style={{height:0,paddingBottom:pad}}>
 {slots.map((s,k)=>{const o=off(k),a=Math.abs(o),c=Math.max(-2,Math.min(2,o)),vis=a<=1;
 return <div key={k} aria-hidden={!vis||undefined} onClick={()=>{if(o!==0&&vis)go(o)}}
 style={{left:"50%",width:"var(--w)",transform:`translateX(calc(-50% + ${c*94}%)) scale(${a===0?1:a===1?.78:.6})`,opacity:a===0?1:a===1?.55:0,zIndex:a===0?10:a===1?5:0,pointerEvents:vis?"auto":"none",cursor:o!==0?"pointer":"default"}}
