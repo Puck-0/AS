@@ -1,11 +1,11 @@
 import type {ReactNode,CSSProperties} from "react";
 // What a visitor can see and use, in plain words. Each ability has one colour and one line icon (24×24, stroke).
 // Labels live in lib/extra.ts as `cap_<id>` (name) and `capd_<id>` (one simple sentence).
-// Only tones from the site's own palette (titanium, arctic blue, warm ivory) plus two very quiet neighbours, so the identity stays intact.
-const A="#8DAAC6",T="#B9C3CF",W="#E4DCCB",S="#9CBFBF";
+// One rich colour per ability. Cards and chips light up in it on touch or hover; everything else stays in the site's titanium look.
 export const COL:Record<string,string>={
- login:A,pay:S,cart:W,coupons:W,search:T,admin:A,orders:S,lang:T,phone:A,offline:W,read:W,notes:S,
- theme:T,reports:A,export:S,sync:A,import:T,undo:W};
+ login:"#3B82F6",pay:"#22C55E",cart:"#EC4899",coupons:"#F97316",search:"#EAB308",admin:"#8B5CF6",
+ orders:"#14B8A6",lang:"#06B6D4",phone:"#84CC16",offline:"#F43F5E",read:"#D4A017",notes:"#FACC15",
+ theme:"#6366F1",reports:"#D946EF",export:"#10B981",sync:"#0EA5E9",import:"#A855F7",undo:"#FB923C"};
 export const CAP_ORDER=Object.keys(COL);
 const I:Record<string,ReactNode>={
  login:<><circle cx="10" cy="8" r="3.4"/><path d="M3.5 20c0-3.8 3-6.2 6.5-6.2s6.5 2.4 6.5 6.2"/><path d="m15.8 5.6 1.9 1.9 3.6-3.8"/></>,
