@@ -1,6 +1,6 @@
 "use client";
 import RelStrip from "@/components/RelStrip";
-import {useState} from "react";import {AnimatePresence,motion} from "motion/react";import {P} from "@/lib/data";import Card from "@/components/Card";import {T,useTx} from "@/lib/i18n";import {Ico,capStyle,CAP_ORDER} from "@/components/Caps";
+import {useState} from "react";import {P} from "@/lib/data";import WorkGrid from "@/components/WorkGrid";import {T,useTx} from "@/lib/i18n";import {Ico,capStyle,CAP_ORDER} from "@/components/Caps";
 export default function Projects(){const t=useTx(),cats=Array.from(new Set(P.map(p=>p.cat))),[f,setF]=useState("all"),[cap,setCap]=useState<string|null>(null),
 used=CAP_ORDER.filter(c=>P.some(p=>p.caps.includes(c))),list=P.filter(p=>(f==="all"||p.cat===f)&&(!cap||p.caps.includes(cap)));
 return <div className="mx-auto max-w-[1280px] px-5 pb-32 pt-20 md:px-10"><h1 className="display text-[clamp(52px,9vw,140px)]"><T k="projects"/></h1><p className="lead mt-6 text-muted"><T k="pih"/></p>
@@ -9,4 +9,4 @@ return <div className="mx-auto max-w-[1280px] px-5 pb-32 pt-20 md:px-10"><h1 cla
 <RelStrip cls="chip-wrap" label={t("capq")}><div className="rel-strip">{[0,1,2].map(h=><div key={h} className="chip-set" role="group" aria-label={h===1?t("capq"):undefined} aria-hidden={h!==1?true:undefined}>{used.map(c=><button key={c} type="button" style={capStyle(c)} aria-pressed={cap===c} onClick={()=>setCap(cap===c?null:c)} className="cap-chip"><Ico id={c} size={20}/><T k={"cap_"+c}/></button>)}</div>)}</div></RelStrip>
 <div role="status" className="mt-5 min-h-[3.5rem]">{cap&&<p className="flex items-start gap-3 text-warm/85" style={capStyle(cap)}><span className="mt-1 h-px w-8 shrink-0 bg-[var(--c)]" aria-hidden/><span><T k={"capd_"+cap}/> <span className="idx ms-2" dir="ltr">{list.length}/{P.length}</span></span></p>}</div></section>
 {list.length===0&&<p className="py-10 text-muted"><T k="capnone"/></p>}
-<motion.div layout className="grid gap-x-8 gap-y-16 md:grid-cols-12"><AnimatePresence mode="popLayout">{list.map((p,i)=><motion.div layout key={p.slug} initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} exit={{opacity:0,scale:.97}} transition={{duration:.4,ease:[.2,.7,.2,1]}} className={p.wide?"md:col-span-7":"md:col-span-5"}><div className={i%2?"md:mt-16":""}><Card p={p} n={i+1}/></div></motion.div>)}</AnimatePresence></motion.div></div>}
+<WorkGrid items={list}/></div>}

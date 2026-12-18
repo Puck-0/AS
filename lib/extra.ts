@@ -317,3 +317,5 @@ Object.assign(X.en,{gprev:"Previous image",gnext:"Next image"});
 Object.assign(X.fr,{gprev:"Image précédente",gnext:"Image suivante"});
 Object.assign(X.ar,{gprev:"الصورة السابقة",gnext:"الصورة التالية"});
 Object.assign(X.en,{gclose:"Close"});Object.assign(X.fr,{gclose:"Fermer"});Object.assign(X.ar,{gclose:"إغلاق"});
+
+Object.assign(X.en,{viewall:"All projects"});Object.assign(X.fr,{viewall:"Tous les projets"});Object.assign(X.ar,{viewall:"كل المشاريع"});

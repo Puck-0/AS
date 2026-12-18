@@ -188,3 +188,12 @@ main:has(.lotus-wrap)>.zl-top svg{
 .chip-wrap{margin-inline:calc(50% - 50vw);padding-block:4px}
 .chip-set{display:flex;gap:.6rem;padding-inline-end:.6rem}
 .chip-set .cap-chip{flex:none;white-space:nowrap}
+
+/* ---- v39 ---- */
+/* The bottom-end tile corner (design philosophy) had no mask, so it showed as a hard-edged rectangle. Same fade as the other corners. */
+.zl-corner.zl-end.zl-b{-webkit-mask-image:radial-gradient(ellipse 80% 90% at 100% 100%,#000 0%,rgba(0,0,0,.45) 40%,transparent 85%);mask-image:radial-gradient(ellipse 80% 90% at 100% 100%,#000 0%,rgba(0,0,0,.45) 40%,transparent 85%)}
+/* Side tiles on Services and About also fade at the top and bottom, not only toward the middle. */
+.zl-edge.zl-e-end{-webkit-mask-image:linear-gradient(270deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%),linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(270deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%),linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask-composite:intersect}
+.zl-edge.zl-e-start{-webkit-mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%),linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%),linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask-composite:intersect}
+/* Phones: the flower sits right behind the headline, so a soft dark veil keeps the words readable without hiding it. */
+@media (max-width:1023px){.hero-copy::before{content:"";position:absolute;z-index:-1;inset:-8% -12% -6% -12%;background:radial-gradient(ellipse 70% 65% at 40% 45%,rgba(9,10,12,.72),rgba(9,10,12,.4) 55%,transparent 80%);pointer-events:none}}
