@@ -9,7 +9,7 @@ export const P:Project[]=[
 {slug:"req-calculator",name:"REQ Calculator",cat:"webapps",features:7,caps:["import","search","reports","export","undo","sync","lang"],shots:["/projects/req-1.webp","/projects/req-2.webp"],ratio:"600/1277",mark:"REQ",link:"https://abdelsalameselimane-cloud.github.io/A/",
  tech:["JavaScript","Firebase"],
  stack:["HTML","CSS","JavaScript","Firebase","XLSX / CSV export"]},
-{slug:"asport-store",name:"ASport Store",cat:"webapps",wide:true,features:9,caps:["search","login","cart","coupons","pay","orders","admin","lang","devices"],image:"/projects/asport-1.webp",landscape:true,shots:["/projects/asport-1.webp","/projects/asport-2.webp","/projects/asport-3.webp","/projects/asport-4.webp","/projects/asport-5.webp"],link:"https://store-gules-three.vercel.app/",
+{slug:"asport-store",name:"ASport Store",cat:"webapps",wide:true,features:9,caps:["search","login","cart","coupons","pay","orders","admin","lang","devices"],image:"/projects/asport-1.webp",landscape:true,shots:["/projects/asport-1.webp","/projects/asport-2.webp","/projects/asport-3.webp","/projects/asport-4.webp","/projects/asport-5.webp","/projects/asport-6.webp","/projects/asport-7.webp","/projects/asport-8.webp","/projects/asport-9.webp"],link:"https://store-gules-three.vercel.app/",
  tech:["Next.js","Supabase","Stripe"],
  stack:["Next.js 16","React 19","TypeScript","Tailwind CSS 4","Supabase (Postgres, RLS, Auth, Storage)","Google OAuth","Stripe Checkout","Vercel"]}];
 
